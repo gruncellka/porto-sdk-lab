@@ -5,6 +5,7 @@
 - Pin 2027 tariff checkouts. Mark calibrations use `wire` and `mark_profile`; the Python overlay installs the SDK before local resources.
 - Public freeze adds `products`, `envelopes.match`, dated `format`, and `asOf` on catalog reads.
 - Order matrix reads porto-data weight maps, writes Midibrief wire cells, and skips cells outside product life.
+- Parity report records the pinned Deutsche Post tariff steps.
 
 ## 0.2.0 - 2026-11-04
 

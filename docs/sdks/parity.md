@@ -48,7 +48,7 @@ Unit layer (public API, mirrors core BDD):
 - TypeScript: `tests/resolution/public_contract.test.ts`, `quote.test.ts`, `restrictions_surface.test.ts`, `format_catalog.test.ts`
 ---
 
-Generated at `2026-12-25T17:41:09Z` by `scripts/parity-report.py`.
+Generated at `2026-12-25T18:01:09Z` by `scripts/parity-report.py`.
 
 Compares porto-features `@sdk` scenario steps against Python pytest-bdd
 and TypeScript Cucumber step definitions in both SDK repos.
@@ -422,6 +422,7 @@ above is the semantic contract for the freeze.
 - `And the quoted product id should be "kompaktbrief"` — Py: **yes**, TS: **yes**
 - `And the quoted product id should be "maxibrief"` — Py: **yes**, TS: **yes**
 - `And the quoted product id should be "standardbrief"` — Py: **yes**, TS: **yes**
+- `And the reference instant is "2026-12-31T12:00:00Z"` — Py: **yes**, TS: **yes**
 - `And the resolved zone id should be "<expected_zone>"` — Py: **yes**, TS: **yes**
 - `And the resolved zone id should be "domestic"` — Py: **yes**, TS: **yes**
 - `And the resolved zone id should be "world"` — Py: **yes**, TS: **yes**
@@ -451,7 +452,6 @@ above is the semantic contract for the freeze.
 - `And I want to send a letter to country "FR"` — Py: **yes**, TS: **yes**
 - `And the letter weight is 1700 grams` — Py: **yes**, TS: **yes**
 - `And the letter weight is 501 grams` — Py: **yes**, TS: **yes**
-- `Given I want to send a letter to country "DE"` — Py: **yes**, TS: **yes**
 - `Given provider is "deutschepost"` — Py: **yes**, TS: **yes**
 - `Given the reference instant is "2026-12-31T12:00:00Z"` — Py: **yes**, TS: **yes**
 - `Given the reference instant is "2027-01-01T12:00:00Z"` — Py: **yes**, TS: **yes**
@@ -476,6 +476,8 @@ above is the semantic contract for the freeze.
 - `And I should get zone with id "world"` — Py: **yes**, TS: **yes**
 - `And I should get zone with id "zone_1_eu"` — Py: **yes**, TS: **yes**
 - `And I should get zone with id "zone_2_europe"` — Py: **yes**, TS: **yes**
+- `And I want to send a letter to country "DE"` — Py: **yes**, TS: **yes**
+- `And I want to send a letter to country "FR"` — Py: **yes**, TS: **yes**
 - `And delivery hint days max should be 2` — Py: **yes**, TS: **yes**
 - `And delivery hint span should be "between"` — Py: **yes**, TS: **yes**
 - `And delivery hint weekdays should be "mon_sat"` — Py: **yes**, TS: **yes**
@@ -493,6 +495,7 @@ above is the semantic contract for the freeze.
 - `Given I want to send a letter to country "US"` — Py: **yes**, TS: **yes**
 - `Given I want to send a letter to country "XX"` — Py: **yes**, TS: **yes**
 - `Given provider is "deutschepost"` — Py: **yes**, TS: **yes**
+- `Given the reference instant is "2026-12-31T12:00:00Z"` — Py: **yes**, TS: **yes**
 - `Then I should get product with id "grossbrief"` — Py: **yes**, TS: **yes**
 - `Then I should get product with id "kompaktbrief"` — Py: **yes**, TS: **yes**
 - `Then I should get product with id "maxibrief"` — Py: **yes**, TS: **yes**
@@ -636,6 +639,7 @@ above is the semantic contract for the freeze.
 - `And the zones array should contain zone with id "zone_1_eu"` — Py: **yes**, TS: **yes**
 - `Given product id is "a_post_standardbrief"` — Py: **yes**, TS: **yes**
 - `Given provider is "swisspost"` — Py: **yes**, TS: **yes**
+- `Given the reference instant is "2026-12-31T12:00:00Z"` — Py: **yes**, TS: **yes**
 - `Then the result should be stored for comparison` — Py: **yes**, TS: **yes**
 - `Then the result should have array "products"` — Py: **yes**, TS: **yes**
 - `Then the result should have array "services"` — Py: **yes**, TS: **yes**
