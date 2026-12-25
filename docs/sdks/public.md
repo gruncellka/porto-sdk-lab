@@ -109,11 +109,17 @@ Configuration: `PortoConfig`, `CacheConfig`, `TransportConfig`, `WireConfig`, `P
 
 Unknown catalog id, or an id excluded by a present allowlist, is `PORTO_PROVIDER_NOT_CONFIGURED`. There is no public `defaultProvider`.
 
-Public envelopes operations: `list` / `geometry` / `layout` / `identify` / `getMark`. Not public: `match`, `resolve`, `validateForProduct`.
+Public envelopes operations: `list` / `geometry` / `layout` / `identify` / `getMark` / `match`. Not public: `resolve`, `validateForProduct`.
 
 Public restrictions operations: `check` on `client.restrictions` and `provider.restrictions`. Destination facts are `country_code` / `countryCode` and optional `region_code` / `regionCode`. The lookup type is not a public export. Not public: singular `restriction: ResolvedRestriction`.
 
-ProviderClient verbs: `resolve` / `options` / `price` / `mark` / `track` / `capabilities` / `can` / `wallet`. Not public: `estimate`, `registered`, `resolver`, `advise`, `prepare`, `bytes`.
+ProviderClient verbs: `resolve` / `options` / `products` / `price` / `mark` / `track` / `capabilities` / `can` / `wallet`. Not public: `estimate`, `registered`, `resolver`, `advise`, `prepare`, `bytes`.
+
+`asOf` / `as_of` is one aware instant on `options`, `resolve`, `price`, and `products`. Omitted means now. The provider zone turns it into the provider date.
+
+`products()` lists live catalog rows for the provider date. Optional `countryCode` / `country_code` adds that zone’s `format`. `options()` stays the priced candidates for a weight.
+
+`ProductOption.format` carries the live catalog bounds: `length`, `width`, `thickness`, `weight`, `length_ratio` / `lengthRatio`. `maxWeight` / `max_weight` follows that period.
 
 `ProviderCapabilities` is facts only: `mark`, `track`, `wallet`.
 

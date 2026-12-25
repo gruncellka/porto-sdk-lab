@@ -27,7 +27,7 @@ HIDDEN = (
     "NormalizedPortoConfig",
 )
 
-ENVELOPES_MEMBERS = {"list", "geometry", "layout", "identify", "getMark", "get_mark"}
+ENVELOPES_MEMBERS = {"list", "geometry", "layout", "identify", "getMark", "get_mark", "match"}
 PORTO_CLIENT_MEMBERS = {
     "config",
     "providers",
@@ -40,6 +40,7 @@ PORTO_CLIENT_MEMBERS = {
 PROVIDER_CLIENT_MEMBERS = {
     "resolve",
     "options",
+    "products",
     "price",
     "mark",
     "track",
@@ -80,13 +81,14 @@ def test_public_json_hides_machinery():
         assert envelopes <= ENVELOPES_MEMBERS
         assert {"list", "geometry", "layout", "identify"} <= envelopes
         assert "getMark" in envelopes or "get_mark" in envelopes
+        assert "match" in envelopes
         for ghost in (
-            "match",
             "catalog",
             "getLayout",
             "getGeometry",
             "listCatalog",
             "validateForProduct",
+            "resolve",
         ):
             assert ghost not in envelopes
         restrictions = set(symbols["Restrictions"]["members"])

@@ -102,6 +102,10 @@ Root hooks exclude `resources/` and `sdks/`. A root guard blocks accidental subm
 
 Subject prefer ≤50 characters, hard max 72. Optional body after a blank line, wrap at 72. `.githooks/commit-msg` rejects a subject or body line over 72, a body that does not follow a blank line, and a trailing period. Re-run `make install-hooks` once so an existing clone picks up that hook.
 
+## Branches
+
+Open PRs into `dev`. Fast-forward `main` to `dev` when `dev` is green. GitHub default branch remains `main`.
+
 ## CI
 
 Push-based workflow [`.github/workflows/validation.yml`](.github/workflows/validation.yml):

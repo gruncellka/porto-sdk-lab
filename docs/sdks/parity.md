@@ -45,7 +45,7 @@ Unit layer (public API, mirrors core BDD):
 - TypeScript: `tests/resolution/public_contract.test.ts`, `quote.test.ts`, `restrictions_surface.test.ts`
 ---
 
-Generated at `2026-11-04T10:22:34Z` by `scripts/parity-report.py`.
+Generated at `2026-12-25T17:23:09Z` by `scripts/parity-report.py`.
 
 Compares porto-features `@sdk` scenario steps against Python pytest-bdd
 and TypeScript Cucumber step definitions in both SDK repos.
@@ -55,9 +55,9 @@ above is the semantic contract for the freeze.
 
 ## Summary
 
-- Features scanned: **22**
-- Unique steps: **142**
-- Covered in both SDKs: **142**
+- Features scanned: **23**
+- Unique steps: **158**
+- Covered in both SDKs: **158**
 - Python only: **0**
 - TypeScript only: **0**
 - Missing in both SDKs: **0**
@@ -92,6 +92,80 @@ above is the semantic contract for the freeze.
 - `When I call CLI data info command` — Py: **yes**, TS: **yes**
 - `When I call CLI data products command` — Py: **yes**, TS: **yes**
 - `When I call CLI validate address command` — Py: **yes**, TS: **yes**
+
+### `core/clock.feature`
+
+- `And I want to send a letter to country "CH"` — Py: **yes**, TS: **yes**
+- `And I want to send a letter to country "DE"` — Py: **yes**, TS: **yes**
+- `And I want to send a letter to country "FR"` — Py: **yes**, TS: **yes**
+- `And I want to send a letter to country "UA"` — Py: **yes**, TS: **yes**
+- `And a service price of 100 runs from "2026-01-01"` — Py: **yes**, TS: **yes**
+- `And a service price of 100 runs from "2026-01-01" until "2027-01-01"` — Py: **yes**, TS: **yes**
+- `And a service price of 120 runs from "2027-01-01"` — Py: **yes**, TS: **yes**
+- `And delivery preference is "fastest"` — Py: **yes**, TS: **yes**
+- `And product id is "a_post_midibrief"` — Py: **yes**, TS: **yes**
+- `And product id is "a_post_standardbrief"` — Py: **yes**, TS: **yes**
+- `And product id is "lettre_verte"` — Py: **yes**, TS: **yes**
+- `And product id is "maxibrief_ausland"` — Py: **yes**, TS: **yes**
+- `And product id is "midibrief"` — Py: **yes**, TS: **yes**
+- `And the letter weight is 100 grams` — Py: **yes**, TS: **yes**
+- `And the letter weight is 1700 grams` — Py: **yes**, TS: **yes**
+- `And the letter weight is 20 grams` — Py: **yes**, TS: **yes**
+- `And the letter weight is 50 grams` — Py: **yes**, TS: **yes**
+- `And the letter weight is 501 grams` — Py: **yes**, TS: **yes**
+- `And the process zone is "<process_zone>"` — Py: **yes**, TS: **yes**
+- `And the reference instant is "2025-06-01T12:00:00Z"` — Py: **yes**, TS: **yes**
+- `And the reference instant is "2026-06-15T12:00:00Z"` — Py: **yes**, TS: **yes**
+- `And the reference instant is "2026-12-31T12:00:00Z"` — Py: **yes**, TS: **yes**
+- `And the reference instant is "2026-12-31T22:30:00Z"` — Py: **yes**, TS: **yes**
+- `And the reference instant is "2027-01-01T12:00:00Z"` — Py: **yes**, TS: **yes**
+- `And the reference instant is "2027-02-01T12:00:00Z"` — Py: **yes**, TS: **yes**
+- `And the resolved amount is 120` — Py: **yes**, TS: **yes**
+- `And the resolved amount is 140` — Py: **yes**, TS: **yes**
+- `And the resolved amount is 152` — Py: **yes**, TS: **yes**
+- `And the resolved amount is 167` — Py: **yes**, TS: **yes**
+- `And the resolved amount is 170` — Py: **yes**, TS: **yes**
+- `And the resolved amount is 1700` — Py: **yes**, TS: **yes**
+- `And the resolved amount is 180` — Py: **yes**, TS: **yes**
+- `And the resolved amount is 235` — Py: **yes**, TS: **yes**
+- `And the resolved amount is 290` — Py: **yes**, TS: **yes**
+- `And the resolved amount is 380` — Py: **yes**, TS: **yes**
+- `And the service amount is 100` — Py: **yes**, TS: **yes**
+- `And the service amount is 120` — Py: **yes**, TS: **yes**
+- `Given a service is available from "2026-01-01" until "2027-01-01"` — Py: **yes**, TS: **yes**
+- `Given a service is open from "2026-01-01"` — Py: **yes**, TS: **yes**
+- `Given provider is "deutschepost"` — Py: **yes**, TS: **yes**
+- `Given provider is "laposte"` — Py: **yes**, TS: **yes**
+- `Given provider is "swisspost"` — Py: **yes**, TS: **yes**
+- `Given provider is "ukrposhta"` — Py: **yes**, TS: **yes**
+- `Given the reference instant is "2026-12-31T23:30:00Z"` — Py: **yes**, TS: **yes**
+- `Given the reference instant is "2027-01-01T12:00:00Z"` — Py: **yes**, TS: **yes**
+- `Then I should get product with id "a_post_midibrief"` — Py: **yes**, TS: **yes**
+- `Then I should get product with id "a_post_standardbrief"` — Py: **yes**, TS: **yes**
+- `Then I should get product with id "grossbrief"` — Py: **yes**, TS: **yes**
+- `Then I should get product with id "lettre_verte"` — Py: **yes**, TS: **yes**
+- `Then I should get product with id "maxibrief"` — Py: **yes**, TS: **yes**
+- `Then I should get product with id "maxibrief_ausland"` — Py: **yes**, TS: **yes**
+- `Then I should get product with id "midibrief"` — Py: **yes**, TS: **yes**
+- `Then the provider date is "2026-01-16"` — Py: **yes**, TS: **yes**
+- `Then the provider date is "2026-07-16"` — Py: **yes**, TS: **yes**
+- `Then the provider date is "2026-12-31"` — Py: **yes**, TS: **yes**
+- `Then the provider date is "2027-01-01"` — Py: **yes**, TS: **yes**
+- `Then the resolution is rejected` — Py: **yes**, TS: **yes**
+- `Then the resolved amount is 115` — Py: **yes**, TS: **yes**
+- `Then the resolved amount is 2400` — Py: **yes**, TS: **yes**
+- `Then the resolved amount is 95` — Py: **yes**, TS: **yes**
+- `Then the service is available` — Py: **yes**, TS: **yes**
+- `Then the service is not available` — Py: **yes**, TS: **yes**
+- `When I resolve the letter` — Py: **yes**, TS: **yes**
+- `When the provider date of "2026-01-15T23:30:00Z" in "Europe/Berlin" is read` — Py: **yes**, TS: **yes**
+- `When the provider date of "2026-07-15T22:30:00Z" in "Europe/Berlin" is read` — Py: **yes**, TS: **yes**
+- `When the provider date of "2026-12-31T22:30:00Z" in "Europe/Berlin" is read` — Py: **yes**, TS: **yes**
+- `When the provider date of "2026-12-31T22:30:00Z" in "Europe/Kyiv" is read` — Py: **yes**, TS: **yes**
+- `When the provider date of "2026-12-31T22:30:00Z" in "Europe/Paris" is read` — Py: **yes**, TS: **yes**
+- `When the provider date of "2026-12-31T22:30:00Z" in "Europe/Zurich" is read` — Py: **yes**, TS: **yes**
+- `When the service is read on "2026-06-01"` — Py: **yes**, TS: **yes**
+- `When the service is read on "2027-06-01"` — Py: **yes**, TS: **yes**
 
 ### `core/data.feature`
 
@@ -416,12 +490,17 @@ above is the semantic contract for the freeze.
 - `And each available service should have field "id"` — Py: **yes**, TS: **yes**
 - `And each available service should have field "kind"` — Py: **yes**, TS: **yes**
 - `And product id is "standardbrief"` — Py: **yes**, TS: **yes**
+- `And product option "standardbrief" service "einschreiben_einwurf" should have feature kinds "tracking"` — Py: **yes**, TS: **yes**
+- `And product option "standardbrief" service "einschreiben_rueckschein" should have feature kinds "tracking, recipient_signature, return_receipt, delivery_proof"` — Py: **yes**, TS: **yes**
 - `And product option "standardbrief" should include service "einschreiben"` — Py: **yes**, TS: **yes**
 - `And service ids are "einschreiben"` — Py: **yes**, TS: **yes**
 - `And service ids are "einschreiben,einschreiben_einwurf"` — Py: **yes**, TS: **yes**
 - `And service kind is "registered"` — Py: **yes**, TS: **yes**
 - `And service kind is "registered_return_receipt"` — Py: **yes**, TS: **yes**
 - `And the letter weight is 20 grams` — Py: **yes**, TS: **yes**
+- `And the resolved Porto feature kinds should be "tracking"` — Py: **yes**, TS: **yes**
+- `And the resolved Porto feature kinds should be "tracking, acceptance_proof"` — Py: **yes**, TS: **yes**
+- `And the resolved Porto feature kinds should be "tracking, recipient_signature, return_receipt, delivery_proof"` — Py: **yes**, TS: **yes**
 - `And the resolved Porto should include service id "einschreiben"` — Py: **yes**, TS: **yes**
 - `And the resolved Porto should include service kind "registered"` — Py: **yes**, TS: **yes**
 - `And the resolved Porto should include service kind "registered_return_receipt"` — Py: **yes**, TS: **yes**
@@ -429,6 +508,7 @@ above is the semantic contract for the freeze.
 - `Given I want to send a letter to country "DE"` — Py: **yes**, TS: **yes**
 - `Given provider is "deutschepost"` — Py: **yes**, TS: **yes**
 - `Then available services should include "einschreiben"` — Py: **yes**, TS: **yes**
+- `Then product option "standardbrief" service "einschreiben" should have feature kinds "tracking, acceptance_proof"` — Py: **yes**, TS: **yes**
 - `Then product options should include "standardbrief"` — Py: **yes**, TS: **yes**
 - `Then the resolution should be invalid` — Py: **yes**, TS: **yes**
 - `Then the resolution should be valid` — Py: **yes**, TS: **yes**
@@ -436,6 +516,8 @@ above is the semantic contract for the freeze.
 - `When I list product options` — Py: **yes**, TS: **yes**
 - `When I resolve the letter` — Py: **yes**, TS: **yes**
 - `When I resolve using product "standardbrief" and discovered service "einschreiben"` — Py: **yes**, TS: **yes**
+- `When I resolve using product "standardbrief" and discovered service "einschreiben_einwurf"` — Py: **yes**, TS: **yes**
+- `When I resolve using product "standardbrief" and discovered service "einschreiben_rueckschein"` — Py: **yes**, TS: **yes**
 
 ### `providers/laposte/cli.feature`
 

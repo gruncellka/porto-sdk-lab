@@ -2,6 +2,9 @@
 
 [Unreleased]
 
+- Pin 2027 tariff checkouts. Mark calibrations use `wire` and `mark_profile`; the Python overlay installs the SDK before local resources.
+- Public freeze adds `products`, `envelopes.match`, dated `format`, and `asOf` on catalog reads.
+
 ## 0.2.0 - 2026-11-04
 
 ### Added

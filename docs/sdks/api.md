@@ -111,7 +111,7 @@ Envelope face
 | `layout(envelope_id, jurisdiction?, product_id?, …)` | Face + optional `window` + optional `mark` |
 | `getMark(product_id?, …)` | Mark facts: `type`, `size`, and `placement` when available |
 
-Public envelopes operations (freeze): `list` / `geometry` / `layout` / `identify` / `getMark`. Not public: `match`, `resolve`, `validateForProduct`.
+Public envelopes operations (freeze): `list` / `geometry` / `layout` / `identify` / `getMark` / `match`. Not public: `resolve`, `validateForProduct`.
 
 Catalog homes: `envelopes.json` face, `layouts.json` window, `marks.json` type/size/placement.
 
