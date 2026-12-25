@@ -330,8 +330,8 @@ def propose_calibrations_from_runs(
     if by_layout["FRANKING_ZONE"]:
         calibrations.append(
             {
-                "integration": integration,
-                "voucher_layout": "FRANKING_ZONE",
+                "wire": integration,
+                "mark_profile": "FRANKING_ZONE",
                 "mime_type": "image/png",
                 "dpi": dpi,
                 "by_mark_profile": by_layout["FRANKING_ZONE"],
@@ -340,8 +340,8 @@ def propose_calibrations_from_runs(
     if label_canvas:
         calibrations.append(
             {
-                "integration": integration,
-                "voucher_layout": "ADDRESS_ZONE",
+                "wire": integration,
+                "mark_profile": "ADDRESS_ZONE",
                 "mime_type": "image/png",
                 "dpi": dpi,
                 "label_canvas": label_canvas,

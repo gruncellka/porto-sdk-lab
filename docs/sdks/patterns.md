@@ -121,7 +121,7 @@ Tracked in [gaps.md](gaps.md) and [architecture.md](architecture.md). Close thes
 | Gap | Risk | Action |
 |-----|------|--------|
 | Decision explainability | Support/audit cannot answer “why this product?” | Structured `ResolutionTrace` or enriched `PRODUCT_AMBIGUOUS` candidates (not English prose) |
-| Catalog time semantics | Wrong price at tariff boundaries | Thread `effective_at` / `as_of` through resolution; frozen-date tests in porto-features |
+| Catalog time semantics | Closed — `as_of` is one instant; the provider date is half-open; quotes are not cached | Keep feature `sdk/core/clock.feature` in both runners |
 | TS/PY data-layer shape | Schema/validation drift | Keep `data/entities/*` mirrored; CI neutrality + loader parity |
 | Swiss Post `rules.json` | Loaded but unevaluated → silent wrong answers | Implement minimal evaluator **or** fail loud with `FEATURE_NOT_SUPPORTED` |
 | BDD phrase parity | Contract drift between SDKs | porto-features `@sdk` = semver contract; align `batches.py` ↔ `batches.ts` |
