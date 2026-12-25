@@ -48,7 +48,7 @@ Unit layer (public API, mirrors core BDD):
 - TypeScript: `tests/resolution/public_contract.test.ts`, `quote.test.ts`, `restrictions_surface.test.ts`, `format_catalog.test.ts`
 ---
 
-Generated at `2026-12-25T19:13:46Z` by `scripts/parity-report.py`.
+Generated at `2026-12-25T20:08:34Z` by `scripts/parity-report.py`.
 
 Compares porto-features `@sdk` scenario steps against Python pytest-bdd
 and TypeScript Cucumber step definitions in both SDK repos.
@@ -59,8 +59,8 @@ above is the semantic contract for the freeze.
 ## Summary
 
 - Features scanned: **24**
-- Unique steps: **167**
-- Covered in both SDKs: **167**
+- Unique steps: **163**
+- Covered in both SDKs: **163**
 - Python only: **0**
 - TypeScript only: **0**
 - Missing in both SDKs: **0**
@@ -70,7 +70,6 @@ above is the semantic contract for the freeze.
 ### `core/catalog.feature`
 
 - `And I have access to porto-data` — Py: **yes**, TS: **yes**
-- `And catalog product "midibrief" should have format thickness max 20` — Py: **yes**, TS: **yes**
 - `And catalog products should not include "midibrief"` — Py: **yes**, TS: **yes**
 - `And the reference instant is "2026-12-31T12:00:00Z"` — Py: **yes**, TS: **yes**
 - `And the reference instant is "2027-01-01T12:00:00Z"` — Py: **yes**, TS: **yes**
@@ -283,7 +282,6 @@ above is the semantic contract for the freeze.
 - `And the quoted amount should equal the resolved amount` — Py: **yes**, TS: **yes**
 - `And the resolved Porto components should sum to the resolved amount` — Py: **yes**, TS: **yes**
 - `And the resolved Porto should have a product id` — Py: **yes**, TS: **yes**
-- `And the resolved Porto should have format thickness max 5` — Py: **yes**, TS: **yes**
 - `And the resolved Porto should have the pinned product id` — Py: **yes**, TS: **yes**
 - `And the resolved Porto should include a restrictions result` — Py: **yes**, TS: **yes**
 - `And the resolved Porto should include service kind "registered_return_receipt"` — Py: **yes**, TS: **yes**
@@ -467,7 +465,6 @@ above is the semantic contract for the freeze.
 - `And I have a Porto SDK client initialized` — Py: **yes**, TS: **yes**
 - `And I have access to porto-data` — Py: **yes**, TS: **yes**
 - `And I should get Porto error code "PORTO_DESTINATION_INVALID"` — Py: **yes**, TS: **yes**
-- `And I should get Porto error code "PORTO_PRODUCT_NOT_FOUND"` — Py: **yes**, TS: **yes**
 - `And I should get Porto error code "PORTO_TOO_HEAVY"` — Py: **yes**, TS: **yes**
 - `And I should get weight tier "W0020"` — Py: **yes**, TS: **yes**
 - `And I should get weight tier "W0050"` — Py: **yes**, TS: **yes**
@@ -483,9 +480,6 @@ above is the semantic contract for the freeze.
 - `And delivery hint days max should be 2` — Py: **yes**, TS: **yes**
 - `And delivery hint span should be "between"` — Py: **yes**, TS: **yes**
 - `And delivery hint weekdays should be "mon_sat"` — Py: **yes**, TS: **yes**
-- `And product id is "standardbrief"` — Py: **yes**, TS: **yes**
-- `And the letter thickness is 5 mm` — Py: **yes**, TS: **yes**
-- `And the letter thickness is 6 mm` — Py: **yes**, TS: **yes**
 - `And the letter weight is 100 grams` — Py: **yes**, TS: **yes**
 - `And the letter weight is 1700 grams` — Py: **yes**, TS: **yes**
 - `And the letter weight is 20 grams` — Py: **yes**, TS: **yes**
@@ -494,7 +488,6 @@ above is the semantic contract for the freeze.
 - `And the letter weight is 501 grams` — Py: **yes**, TS: **yes**
 - `And the resolution should be valid` — Py: **yes**, TS: **yes**
 - `And the resolution should include currency "EUR"` — Py: **yes**, TS: **yes**
-- `And the resolved Porto should have format thickness max 5` — Py: **yes**, TS: **yes**
 - `Given I want to send a letter to country "DE"` — Py: **yes**, TS: **yes**
 - `Given I want to send a letter to country "FR"` — Py: **yes**, TS: **yes**
 - `Given I want to send a letter to country "UA"` — Py: **yes**, TS: **yes**
@@ -507,7 +500,6 @@ above is the semantic contract for the freeze.
 - `Then I should get product with id "maxibrief"` — Py: **yes**, TS: **yes**
 - `Then I should get product with id "maxibrief_ausland"` — Py: **yes**, TS: **yes**
 - `Then I should get product with id "standardbrief"` — Py: **yes**, TS: **yes**
-- `Then the resolution is rejected` — Py: **yes**, TS: **yes**
 - `Then the resolution should be invalid` — Py: **yes**, TS: **yes**
 - `Then the resolved amount should be a positive number` — Py: **yes**, TS: **yes**
 - `When I resolve the letter` — Py: **yes**, TS: **yes**
@@ -640,7 +632,6 @@ above is the semantic contract for the freeze.
 - `And the result should have field "zone" with nested "id" "world"` — Py: **yes**, TS: **yes**
 - `And the result should have field "zone" with value "domestic"` — Py: **yes**, TS: **yes**
 - `And the services array should contain service with id "a_mail_plus"` — Py: **yes**, TS: **yes**
-- `And the services array should contain service with id "zuschlag_dicke"` — Py: **yes**, TS: **yes**
 - `And the zones array should contain zone with id "domestic"` — Py: **yes**, TS: **yes**
 - `And the zones array should contain zone with id "world"` — Py: **yes**, TS: **yes**
 - `And the zones array should contain zone with id "zone_1_eu"` — Py: **yes**, TS: **yes**
@@ -671,25 +662,14 @@ above is the semantic contract for the freeze.
 - `And I have access to porto-data` — Py: **yes**, TS: **yes**
 - `And I should get weight tier "W0020"` — Py: **yes**, TS: **yes**
 - `And I should get zone with id "domestic"` — Py: **yes**, TS: **yes**
-- `And I want to send a letter to country "CH"` — Py: **yes**, TS: **yes**
 - `And delivery preference is "economy"` — Py: **yes**, TS: **yes**
 - `And delivery preference is "fastest"` — Py: **yes**, TS: **yes**
-- `And product id is "a_post_standardbrief"` — Py: **yes**, TS: **yes**
-- `And the letter thickness is 25 mm` — Py: **yes**, TS: **yes**
 - `And the letter weight is 20 grams` — Py: **yes**, TS: **yes**
 - `And the resolution should be valid` — Py: **yes**, TS: **yes**
-- `And the resolved Porto should have format thickness max 20` — Py: **yes**, TS: **yes**
-- `And the resolved Porto should have format thickness max 50` — Py: **yes**, TS: **yes**
-- `And the resolved Porto should not include service id "zuschlag_dicke"` — Py: **yes**, TS: **yes**
 - `Given I want to send a letter to country "CH"` — Py: **yes**, TS: **yes**
 - `Given provider is "swisspost"` — Py: **yes**, TS: **yes**
-- `Given the reference instant is "2026-06-01T12:00:00Z"` — Py: **yes**, TS: **yes**
-- `Given the reference instant is "2027-01-01T12:00:00Z"` — Py: **yes**, TS: **yes**
 - `Then I should get product with id "a_post_standardbrief"` — Py: **yes**, TS: **yes**
 - `Then I should get product with id "b_post_standardbrief"` — Py: **yes**, TS: **yes**
-- `Then the resolution is rejected` — Py: **yes**, TS: **yes**
-- `Then the resolution should be valid` — Py: **yes**, TS: **yes**
-- `Then the resolved Porto should include service id "zuschlag_dicke"` — Py: **yes**, TS: **yes**
 - `When I resolve the letter` — Py: **yes**, TS: **yes**
 
 ### `providers/ukrposhta/cli.feature`

@@ -123,7 +123,7 @@ Tracked in [gaps.md](gaps.md) and [architecture.md](architecture.md). Close thes
 | Decision explainability | Support/audit cannot answer “why this product?” | Structured `ResolutionTrace` or enriched `PRODUCT_AMBIGUOUS` candidates (not English prose) |
 | Catalog time semantics | Closed — `as_of` is one instant; the provider date is half-open; quotes are not cached | Keep feature `sdk/core/clock.feature` in both runners |
 | TS/PY data-layer shape | Schema/validation drift | Keep `data/entities/*` mirrored; CI neutrality + loader parity |
-| Swiss Post `rules.json` | Closed — `band_attach` adds `zuschlag_dicke` while the rule is live | Keep dated format max thickness at 50 mm through 2026-12-31 |
+| Swiss Post thickness surcharge | Closed — catalog no longer carries `zuschlag_dicke` or pack thickness | Weight and `envelope_ids` pick the letter product |
 | BDD phrase parity | Contract drift between SDKs | porto-features `@sdk` = semver contract; align `batches.py` ↔ `batches.ts` |
 
 ### P2 — Execution boundary

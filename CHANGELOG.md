@@ -3,9 +3,9 @@
 [Unreleased]
 
 - Pin 2027 tariff checkouts. Mark calibrations use `wire` and `mark_profile`; the Python overlay installs the SDK before local resources.
-- Public freeze adds `products`, `envelopes.match`, dated `format`, and `asOf` on catalog reads.
-- Product `format` keeps dated thickness. Face fit stays on `envelope_ids`. Max weight follows live priced graph tiers.
-- Resolve treats thickness as optional. Omitted thickness still resolves and `Porto.format` informs the live bound. Supplied thickness that misses the bound is rejected. Face height is not pack thickness.
+- Public freeze adds `products`, `envelopes.match`, and `asOf` on catalog reads.
+- Face fit stays on `envelope_ids`. Max weight follows live priced graph tiers.
+- Lab pins the checkouts that drop pack thickness.
 - Order matrix reads porto-data weight maps, writes Midibrief wire cells, and skips cells outside product life.
 - Parity report records the pinned Deutsche Post tariff steps.
 

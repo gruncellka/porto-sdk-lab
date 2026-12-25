@@ -117,11 +117,11 @@ ProviderClient verbs: `resolve` / `options` / `products` / `price` / `mark` / `t
 
 `asOf` / `as_of` is one aware instant on `options`, `resolve`, `price`, and `products`. Omitted means now. The provider zone turns it into the provider date.
 
-`products()` lists live catalog rows for the provider date. Optional `countryCode` / `country_code` adds that zone’s `format`. `options()` stays the priced candidates for a weight.
+`products()` lists live catalog rows for the provider date. Optional `countryCode` / `country_code` filters that zone. `options()` stays the priced candidates for a weight.
 
-`ProductOption.format` carries the live pack thickness. `maxWeight` / `max_weight` follows live graph tiers that still have a price on the provider date.
+`maxWeight` / `max_weight` follows live graph tiers that still have a price on the provider date.
 
-Thickness on `Dimensions` is optional. When `resolve` omits thickness, it still succeeds and `Porto.format` carries the live bound so the consumer can calculate pack thickness or ignore it. When `resolve` receives `dimensions.thickness`, the SDK checks that value against the live bound and rejects a miss. Envelope face `height` is not pack thickness. Thickness-band rules such as Swiss Post `zuschlag_dicke` run only when thickness is supplied.
+`Dimensions.thickness` may still be supplied. Resolve ignores pack thickness. Face fit stays on `envelope_ids`.
 
 `ProviderCapabilities` is facts only: `mark`, `track`, `wallet`.
 
@@ -154,7 +154,7 @@ No address on resolution.
 
 ## `Porto` (resolved identity)
 
-Must carry: product, zone, weight tier, `amount`, `currency`, `components` (`PriceComponent[]`: `kind` `product` | `service`, catalog `id`, `amount` in the same cents as the parent), `features` (`Feature[]`), `available_services` / `availableServices` (`Service[]` options), `services` (selected `ServiceKind[]`), bound chosen catalog service ids for execution (`service_ids` / `serviceIds`), purchased feature kinds (`feature_kinds` / `featureKinds`, empty when no service was bought), `requires` (`Requirement` tokens), `mark_type` / `markType` (`stamp` | `label`), tracking (`none` | `optional` | `included`), validity/warnings, `restrictions` (`Restrictions`: `impact` + `legal[]` + `routing[]`), `format` (`FormatLimit` live pack thickness, or `null`), delivery hint (`DeliveryHint`).
+Must carry: product, zone, weight tier, `amount`, `currency`, `components` (`PriceComponent[]`: `kind` `product` | `service`, catalog `id`, `amount` in the same cents as the parent), `features` (`Feature[]`), `available_services` / `availableServices` (`Service[]` options), `services` (selected `ServiceKind[]`), bound chosen catalog service ids for execution (`service_ids` / `serviceIds`), purchased feature kinds (`feature_kinds` / `featureKinds`, empty when no service was bought), `requires` (`Requirement` tokens), `mark_type` / `markType` (`stamp` | `label`), tracking (`none` | `optional` | `included`), validity/warnings, `restrictions` (`Restrictions`: `impact` + `legal[]` + `routing[]`), delivery hint (`DeliveryHint`).
 
 Not public on `Porto`: `dimension_specs` / `dimensionSpecs`, `wire`, `base_price` / `basePrice`, `pricing`. Loader `PortoPricing.price` stays internal. Indemnity `max_amount` is an insurance cap, not postage.
 
@@ -196,7 +196,6 @@ PORTO SDK                         CONSUMER APP
 product/service resolution        mail/envelope identity
 pricing                           document/page composition
 restrictions                      address placement
-format thickness                  pack thickness evaluation
 mark profile                      stamp/label placement
 requires                          which jobs to batch
 provider execution                grouping strategy
