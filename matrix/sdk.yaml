@@ -1025,6 +1025,46 @@ sdk_cells:
     refs:
       - sdk/providers/deutschepost/resolution.feature:Scenario:Domestic delivery hint
 
+  - cell_id: deutschepost.resolution.happy.20.domestic.omitted_thickness_still_resolves
+    provider: deutschepost
+    concern: resolution
+    slice: happy
+    product_id: 20
+    zone: domestic
+    status: required
+    refs:
+      - sdk/providers/deutschepost/resolution.feature:Scenario:Omitted thickness still resolves and informs the bound
+
+  - cell_id: deutschepost.resolution.happy.20.domestic.supplied_thickness_that_fits_kee
+    provider: deutschepost
+    concern: resolution
+    slice: happy
+    product_id: 20
+    zone: domestic
+    status: required
+    refs:
+      - sdk/providers/deutschepost/resolution.feature:Scenario:Supplied thickness that fits keeps the product
+
+  - cell_id: deutschepost.resolution.invalid_input.20.domestic
+    provider: deutschepost
+    concern: resolution
+    slice: invalid_input
+    product_id: 20
+    zone: domestic
+    status: required
+    refs:
+      - sdk/providers/deutschepost/resolution.feature:Scenario:Supplied thickness that misses the weight-tier product is rejected
+
+  - cell_id: deutschepost.resolution.invalid_input.standardbrief.domestic
+    provider: deutschepost
+    concern: resolution
+    slice: invalid_input
+    product_id: standardbrief
+    zone: domestic
+    status: required
+    refs:
+      - sdk/providers/deutschepost/resolution.feature:Scenario:Pinned product rejects supplied thickness that misses
+
   - cell_id: deutschepost.services.service_variant.20.domestic
     provider: deutschepost
     concern: services
@@ -1395,6 +1435,16 @@ sdk_cells:
     refs:
       - sdk/providers/swisspost/resolution.feature:Scenario:Thick domestic letter attaches the thickness surcharge
 
+  - cell_id: swisspost.resolution.happy.a_post_standardbrief.domestic.omitted_thickness_still_resolves
+    provider: swisspost
+    concern: resolution
+    slice: happy
+    product_id: a_post_standardbrief
+    zone: domestic
+    status: required
+    refs:
+      - sdk/providers/swisspost/resolution.feature:Scenario:Omitted thickness still resolves and informs the bound
+
   - cell_id: swisspost.resolution.happy.a_post_standardbrief.domestic.thickness_surcharge_ends_on_the_
     provider: swisspost
     concern: resolution
@@ -1404,6 +1454,16 @@ sdk_cells:
     status: required
     refs:
       - sdk/providers/swisspost/resolution.feature:Scenario:Thickness surcharge ends on the successor day
+
+  - cell_id: swisspost.resolution.happy.a_post_standardbrief.domestic.omitted_thickness_on_the_success
+    provider: swisspost
+    concern: resolution
+    slice: happy
+    product_id: a_post_standardbrief
+    zone: domestic
+    status: required
+    refs:
+      - sdk/providers/swisspost/resolution.feature:Scenario:Omitted thickness on the successor day still informs the bound
 
   - cell_id: ukrposhta.cli.metadata.null.null
     provider: ukrposhta
