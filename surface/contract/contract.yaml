@@ -68,6 +68,8 @@ allowlist_symbols:
   - ProviderCapabilities
   - Pricing
   - PriceInput
+  - ListProductsInput
+  - ListProductOptionsInput
   - PriceComponent
   - CapabilityState
   - Match

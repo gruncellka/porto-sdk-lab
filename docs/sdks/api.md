@@ -55,6 +55,7 @@ Apps call **`PortoClient` catalogs** and **`client.provider(id)` → `ProviderCl
 | Verb | Role |
 |------|------|
 | `options` | Product candidates for country + weight (+ optional envelope) |
+| `products` | Live catalog rows for the provider date; optional country adds `format` |
 | `resolve` | Intent → frozen `Porto` |
 | `price` | Same selection → catalog `Pricing` (optional; not execution identity) |
 | `mark` | `PortoMarkRequest` → `PortoMark` (one or many) |
@@ -110,6 +111,7 @@ Envelope face
 | `geometry(envelope_id, jurisdiction?)` | Face mm + optional window rectangle |
 | `layout(envelope_id, jurisdiction?, product_id?, …)` | Face + optional `window` + optional `mark` |
 | `getMark(product_id?, …)` | Mark facts: `type`, `size`, and `placement` when available |
+| `match(envelope_id, product_id)` | Structured `Match` for that envelope and product |
 
 Public envelopes operations (freeze): `list` / `geometry` / `layout` / `identify` / `getMark` / `match`. Not public: `resolve`, `validateForProduct`.
 

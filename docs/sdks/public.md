@@ -142,7 +142,7 @@ Catalog `id` is concrete provider-scoped identity (the SDK may mint it). Do not 
 - `services` — requested `ServiceKind[]` (grouping). Example: `registered`. Never catalog ids.
 - `service_ids` / `serviceIds` — chosen catalog `Service.id` pins among options. Same role as `product_id`. Kind strings in this field are invalid. A pin’s `kind` must be in `services`.
 - `region_code` / `regionCode` (when relevant)
-- optional origin country, delivery preference, indemnity tier (already public)
+- optional origin country, delivery preference, indemnity tier, `dimensions` (already public)
 
 Use `options(country_code, weight, envelope_id)` to list product candidates, then `resolve` with `product_id` and/or `services` (plus `service_ids` when more than one service option matches). `options` / `resolve` / `price` all use `country_code` / `countryCode` for destination country.
 

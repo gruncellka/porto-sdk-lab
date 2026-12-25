@@ -5,6 +5,36 @@
 schema_version: 1
 
 sdk_cells:
+  - cell_id: global.catalog.metadata.null.null
+    provider: global
+    concern: catalog
+    slice: metadata
+    product_id: null
+    zone: null
+    status: required
+    refs:
+      - sdk/core/catalog.feature:Scenario:Catalog products hide Midibrief before the successor day
+
+  - cell_id: global.catalog.metadata.null.null.catalog_products_show_midibrief_
+    provider: global
+    concern: catalog
+    slice: metadata
+    product_id: null
+    zone: null
+    status: required
+    refs:
+      - sdk/core/catalog.feature:Scenario:Catalog products show Midibrief on the successor day
+
+  - cell_id: global.catalog.metadata.C5.null
+    provider: global
+    concern: catalog
+    slice: metadata
+    product_id: C5
+    zone: null
+    status: required
+    refs:
+      - sdk/core/catalog.feature:Scenario:Envelope match is a public catalog fact
+
   - cell_id: global.cli.metadata.null.null
     provider: global
     concern: cli
@@ -54,6 +84,206 @@ sdk_cells:
     status: required
     refs:
       - sdk/core/cli.feature:Scenario:Changing provider updates catalog listing
+
+  - cell_id: global.clock.happy.null.null
+    provider: global
+    concern: clock
+    slice: happy
+    product_id: null
+    zone: null
+    status: required
+    refs:
+      - sdk/core/clock.feature:Scenario:One instant is a different provider date in Kyiv than in Berlin
+
+  - cell_id: global.clock.happy.null.null.a_winter_instant_and_a_summer_in
+    provider: global
+    concern: clock
+    slice: happy
+    product_id: null
+    zone: null
+    status: required
+    refs:
+      - sdk/core/clock.feature:Scenario:A winter instant and a summer instant keep the provider date
+
+  - cell_id: global.clock.matrix.20.domestic
+    provider: global
+    concern: clock
+    slice: matrix
+    product_id: 20
+    zone: domestic
+    status: required
+    refs:
+      - sdk/core/clock.feature:Scenario Outline:Deutsche Post at one instant ignores the process zone
+
+  - cell_id: global.clock.happy.20.domestic
+    provider: global
+    concern: clock
+    slice: happy
+    product_id: 20
+    zone: domestic
+    status: required
+    refs:
+      - sdk/core/clock.feature:Scenario:The last day of the old tariff keeps the old amount
+
+  - cell_id: global.clock.happy.20.domestic.the_first_day_of_the_successor_u
+    provider: global
+    concern: clock
+    slice: happy
+    product_id: 20
+    zone: domestic
+    status: required
+    refs:
+      - sdk/core/clock.feature:Scenario:The first day of the successor uses the new amount
+
+  - cell_id: global.clock.happy.20.domestic.berlin_midnight_selects_the_succ
+    provider: global
+    concern: clock
+    slice: happy
+    product_id: 20
+    zone: domestic
+    status: required
+    refs:
+      - sdk/core/clock.feature:Scenario:Berlin midnight selects the successor
+
+  - cell_id: global.clock.happy.50.zone_2_europe
+    provider: global
+    concern: clock
+    slice: happy
+    product_id: 50
+    zone: zone_2_europe
+    status: required
+    refs:
+      - sdk/core/clock.feature:Scenario:An open unchanged row stays the same across 1 January
+
+  - cell_id: global.clock.happy.20.domestic.a_future_date_uses_the_successor
+    provider: global
+    concern: clock
+    slice: happy
+    product_id: 20
+    zone: domestic
+    status: required
+    refs:
+      - sdk/core/clock.feature:Scenario:A future date uses the successor amount
+
+  - cell_id: global.clock.metadata.20.domestic
+    provider: global
+    concern: clock
+    slice: metadata
+    product_id: 20
+    zone: domestic
+    status: required
+    refs:
+      - sdk/core/clock.feature:Scenario:A date before the catalog baseline is not current
+
+  - cell_id: global.clock.service_variant.null.null
+    provider: global
+    concern: clock
+    slice: service_variant
+    product_id: null
+    zone: null
+    status: required
+    refs:
+      - sdk/core/clock.feature:Scenario:A service can change price without ending
+
+  - cell_id: global.clock.service_variant.null.null.a_retired_service_keeps_its_last
+    provider: global
+    concern: clock
+    slice: service_variant
+    product_id: null
+    zone: null
+    status: required
+    refs:
+      - sdk/core/clock.feature:Scenario:A retired service keeps its last price for a historical date
+
+  - cell_id: global.clock.happy.100.domestic
+    provider: global
+    concern: clock
+    slice: happy
+    product_id: 100
+    zone: domestic
+    status: required
+    refs:
+      - sdk/core/clock.feature:Scenario:Grossbrief keeps its id and takes the successor amount
+
+  - cell_id: global.clock.happy.midibrief.zone_1_eu
+    provider: global
+    concern: clock
+    slice: happy
+    product_id: midibrief
+    zone: zone_1_eu
+    status: required
+    refs:
+      - sdk/core/clock.feature:Scenario:A pinned Midibrief starts on the first successor day
+
+  - cell_id: global.clock.happy.maxibrief_ausland.zone_1_eu
+    provider: global
+    concern: clock
+    slice: happy
+    product_id: maxibrief_ausland
+    zone: zone_1_eu
+    status: required
+    refs:
+      - sdk/core/clock.feature:Scenario:A pinned Maxibrief Ausland ends on the first successor day
+
+  - cell_id: global.clock.happy.lettre_verte.zone_1_eu
+    provider: global
+    concern: clock
+    slice: happy
+    product_id: lettre_verte
+    zone: zone_1_eu
+    status: required
+    refs:
+      - sdk/core/clock.feature:Scenario:La Poste takes the successor amount on the first day
+
+  - cell_id: global.clock.happy.20.zone_2_europe
+    provider: global
+    concern: clock
+    slice: happy
+    product_id: 20
+    zone: zone_2_europe
+    status: required
+    refs:
+      - sdk/core/clock.feature:Scenario:Zurich midnight selects the Swiss successor
+
+  - cell_id: global.clock.happy.a_post_standardbrief.zone_2_europe
+    provider: global
+    concern: clock
+    slice: happy
+    product_id: a_post_standardbrief
+    zone: zone_2_europe
+    status: required
+    refs:
+      - sdk/core/clock.feature:Scenario:A pinned Swiss standard 100 g ends when that band closes
+
+  - cell_id: global.clock.happy.a_post_midibrief.zone_2_europe
+    provider: global
+    concern: clock
+    slice: happy
+    product_id: a_post_midibrief
+    zone: zone_2_europe
+    status: required
+    refs:
+      - sdk/core/clock.feature:Scenario:A pinned Swiss midi starts on the first successor day
+
+  - cell_id: global.clock.happy.501.domestic
+    provider: global
+    concern: clock
+    slice: happy
+    product_id: 501
+    zone: domestic
+    status: required
+    refs:
+      - sdk/core/clock.feature:Scenario:501 g domestic stays Maxibrief on the last old day
+
+  - cell_id: global.clock.happy.20.domestic.one_instant_keeps_deutsche_post_
+    provider: global
+    concern: clock
+    slice: happy
+    product_id: 20
+    zone: domestic
+    status: required
+    refs:
+      - sdk/core/clock.feature:Scenario:One instant keeps Deutsche Post on the old day
 
   - cell_id: global.data.metadata.null.null
     provider: global
@@ -665,6 +895,16 @@ sdk_cells:
     refs:
       - sdk/providers/deutschepost/products.feature:Scenario:1700 g international options include maxibrief_ausland
 
+  - cell_id: deutschepost.products.disambiguation.501.domestic
+    provider: deutschepost
+    concern: products
+    slice: disambiguation
+    product_id: 501
+    zone: domestic
+    status: required
+    refs:
+      - sdk/providers/deutschepost/products.feature:Scenario:501 g domestic resolve is ambiguous on the successor day
+
   - cell_id: deutschepost.resolution.happy.20.domestic
     provider: deutschepost
     concern: resolution
@@ -1144,6 +1384,26 @@ sdk_cells:
     status: required
     refs:
       - sdk/providers/swisspost/resolution.feature:Scenario:Economy preference selects B-Post
+
+  - cell_id: swisspost.resolution.happy.a_post_standardbrief.domestic
+    provider: swisspost
+    concern: resolution
+    slice: happy
+    product_id: a_post_standardbrief
+    zone: domestic
+    status: required
+    refs:
+      - sdk/providers/swisspost/resolution.feature:Scenario:Thick domestic letter attaches the thickness surcharge
+
+  - cell_id: swisspost.resolution.happy.a_post_standardbrief.domestic.thickness_surcharge_ends_on_the_
+    provider: swisspost
+    concern: resolution
+    slice: happy
+    product_id: a_post_standardbrief
+    zone: domestic
+    status: required
+    refs:
+      - sdk/providers/swisspost/resolution.feature:Scenario:Thickness surcharge ends on the successor day
 
   - cell_id: ukrposhta.cli.metadata.null.null
     provider: ukrposhta

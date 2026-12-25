@@ -7,6 +7,9 @@ Shared BDD proves the public SDK contract. Provider BDD proves each adapter/cata
 ```text
 Behavior                              Python   TypeScript
 core resolve                          yes      yes
+catalog products                      yes      yes
+envelope match                        yes      yes
+catalog time                          yes      yes
 price == resolved amount              yes      yes
 price components sum                  yes      yes
 service unique bind                   yes      yes
@@ -32,7 +35,7 @@ UA provider resolution                yes      yes
 
 Coverage:
 
-- Core: `features/sdk/core/resolution.feature`, `restrictions.feature`, `validation.feature`, `metadata.feature`, `cli.feature`
+- Core: `features/sdk/core/resolution.feature`, `restrictions.feature`, `validation.feature`, `metadata.feature`, `cli.feature`, `clock.feature`, `catalog.feature`
 - CLI provider catalogs: `features/sdk/providers/*/cli.feature`
 - DE: `features/sdk/providers/deutschepost/{resolution,services,pricing,products}.feature`
 - FR: `features/sdk/providers/laposte/resolution.feature`
@@ -41,11 +44,11 @@ Coverage:
 
 Unit layer (public API, mirrors core BDD):
 
-- Python: `tests/resolution/test_public_contract.py`, `test_quote.py`, `test_restrictions_surface.py`
-- TypeScript: `tests/resolution/public_contract.test.ts`, `quote.test.ts`, `restrictions_surface.test.ts`
+- Python: `tests/resolution/test_public_contract.py`, `test_quote.py`, `test_restrictions_surface.py`, `test_format_catalog.py`
+- TypeScript: `tests/resolution/public_contract.test.ts`, `quote.test.ts`, `restrictions_surface.test.ts`, `format_catalog.test.ts`
 ---
 
-Generated at `2026-12-25T17:23:09Z` by `scripts/parity-report.py`.
+Generated at `2026-12-25T17:41:09Z` by `scripts/parity-report.py`.
 
 Compares porto-features `@sdk` scenario steps against Python pytest-bdd
 and TypeScript Cucumber step definitions in both SDK repos.
@@ -55,14 +58,29 @@ above is the semantic contract for the freeze.
 
 ## Summary
 
-- Features scanned: **23**
-- Unique steps: **158**
-- Covered in both SDKs: **158**
+- Features scanned: **24**
+- Unique steps: **165**
+- Covered in both SDKs: **165**
 - Python only: **0**
 - TypeScript only: **0**
 - Missing in both SDKs: **0**
 
 ## Per-feature steps
+
+### `core/catalog.feature`
+
+- `And I have access to porto-data` — Py: **yes**, TS: **yes**
+- `And catalog product "midibrief" should have format length max 381` — Py: **yes**, TS: **yes**
+- `And catalog products should not include "midibrief"` — Py: **yes**, TS: **yes**
+- `And the reference instant is "2026-12-31T12:00:00Z"` — Py: **yes**, TS: **yes**
+- `And the reference instant is "2027-01-01T12:00:00Z"` — Py: **yes**, TS: **yes**
+- `Given I have a Porto SDK client initialized` — Py: **yes**, TS: **yes**
+- `Given provider is "deutschepost"` — Py: **yes**, TS: **yes**
+- `Then catalog products should include "grossbrief"` — Py: **yes**, TS: **yes**
+- `Then catalog products should include "midibrief"` — Py: **yes**, TS: **yes**
+- `Then the match kind should be "strict_match"` — Py: **yes**, TS: **yes**
+- `When I list catalog products for country "FR"` — Py: **yes**, TS: **yes**
+- `When I match envelope "C5" to product "grossbrief"` — Py: **yes**, TS: **yes**
 
 ### `core/cli.feature`
 
@@ -428,14 +446,20 @@ above is the semantic contract for the freeze.
 
 - `And I have a Porto SDK client initialized` — Py: **yes**, TS: **yes**
 - `And I have access to porto-data` — Py: **yes**, TS: **yes**
+- `And I should get Porto error code "PORTO_PRODUCT_AMBIGUOUS"` — Py: **yes**, TS: **yes**
+- `And I want to send a letter to country "DE"` — Py: **yes**, TS: **yes**
+- `And I want to send a letter to country "FR"` — Py: **yes**, TS: **yes**
 - `And the letter weight is 1700 grams` — Py: **yes**, TS: **yes**
 - `And the letter weight is 501 grams` — Py: **yes**, TS: **yes**
 - `Given I want to send a letter to country "DE"` — Py: **yes**, TS: **yes**
-- `Given I want to send a letter to country "FR"` — Py: **yes**, TS: **yes**
 - `Given provider is "deutschepost"` — Py: **yes**, TS: **yes**
+- `Given the reference instant is "2026-12-31T12:00:00Z"` — Py: **yes**, TS: **yes**
+- `Given the reference instant is "2027-01-01T12:00:00Z"` — Py: **yes**, TS: **yes**
 - `Then product options should include "maxibrief"` — Py: **yes**, TS: **yes**
 - `Then product options should include "maxibrief_ausland"` — Py: **yes**, TS: **yes**
+- `Then the resolution is rejected` — Py: **yes**, TS: **yes**
 - `When I list product options` — Py: **yes**, TS: **yes**
+- `When I resolve the letter` — Py: **yes**, TS: **yes**
 
 ### `providers/deutschepost/resolution.feature`
 
@@ -636,14 +660,21 @@ above is the semantic contract for the freeze.
 - `And I have access to porto-data` — Py: **yes**, TS: **yes**
 - `And I should get weight tier "W0020"` — Py: **yes**, TS: **yes**
 - `And I should get zone with id "domestic"` — Py: **yes**, TS: **yes**
+- `And I want to send a letter to country "CH"` — Py: **yes**, TS: **yes**
 - `And delivery preference is "economy"` — Py: **yes**, TS: **yes**
 - `And delivery preference is "fastest"` — Py: **yes**, TS: **yes**
+- `And product id is "a_post_standardbrief"` — Py: **yes**, TS: **yes**
+- `And the letter thickness is 25 mm` — Py: **yes**, TS: **yes**
 - `And the letter weight is 20 grams` — Py: **yes**, TS: **yes**
 - `And the resolution should be valid` — Py: **yes**, TS: **yes**
 - `Given I want to send a letter to country "CH"` — Py: **yes**, TS: **yes**
 - `Given provider is "swisspost"` — Py: **yes**, TS: **yes**
+- `Given the reference instant is "2026-06-01T12:00:00Z"` — Py: **yes**, TS: **yes**
+- `Given the reference instant is "2027-01-01T12:00:00Z"` — Py: **yes**, TS: **yes**
 - `Then I should get product with id "a_post_standardbrief"` — Py: **yes**, TS: **yes**
 - `Then I should get product with id "b_post_standardbrief"` — Py: **yes**, TS: **yes**
+- `Then the resolution is rejected` — Py: **yes**, TS: **yes**
+- `Then the resolved Porto should include service id "zuschlag_dicke"` — Py: **yes**, TS: **yes**
 - `When I resolve the letter` — Py: **yes**, TS: **yes**
 
 ### `providers/ukrposhta/cli.feature`
