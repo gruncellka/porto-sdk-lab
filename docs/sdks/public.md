@@ -69,7 +69,7 @@ Resolution: `ResolutionRequest`, `Porto`, `PriceComponent`
 
 Execution: `PortoMarkRequest`, `PortoMark`, `ExecutionParameters`
 
-Address / envelopes: `Address`, `Dimensions`, `Envelopes` (type of `client.envelopes`), `EnvelopeIdentity`, `Envelope`, `EnvelopeGeometry`, `EnvelopeLayout`, `EnvelopeMark`, `EnvelopeMarkFact`, `EnvelopeRect`, `EnvelopeSheet`, `EnvelopeSize`
+Address / envelopes: `Address`, `Envelopes` (type of `client.envelopes`), `EnvelopeIdentity`, `Envelope`, `EnvelopeGeometry`, `EnvelopeLayout`, `EnvelopeMark`, `EnvelopeMarkFact`, `EnvelopeRect`, `EnvelopeSheet`, `EnvelopeSize`
 
 Restrictions: `Restrictions` (`impact` + `legal[]` + `routing[]`), `LegalRestriction`, `RoutingRestriction`, `RestrictionJurisdiction`, `JurisdictionInstrument`, `RestrictionImpact`
 
@@ -109,11 +109,19 @@ Configuration: `PortoConfig`, `CacheConfig`, `TransportConfig`, `WireConfig`, `P
 
 Unknown catalog id, or an id excluded by a present allowlist, is `PORTO_PROVIDER_NOT_CONFIGURED`. There is no public `defaultProvider`.
 
-Public envelopes operations: `list` / `geometry` / `layout` / `identify` / `getMark`. Not public: `match`, `resolve`, `validateForProduct`.
+Public envelopes operations: `list` / `geometry` / `layout` / `identify` / `getMark` / `match`. Not public: `resolve`, `validateForProduct`.
 
 Public restrictions operations: `check` on `client.restrictions` and `provider.restrictions`. Destination facts are `country_code` / `countryCode` and optional `region_code` / `regionCode`. The lookup type is not a public export. Not public: singular `restriction: ResolvedRestriction`.
 
-ProviderClient verbs: `resolve` / `options` / `price` / `mark` / `track` / `capabilities` / `can` / `wallet`. Not public: `estimate`, `registered`, `resolver`, `advise`, `prepare`, `bytes`.
+ProviderClient verbs: `resolve` / `options` / `products` / `price` / `mark` / `track` / `capabilities` / `can` / `wallet`. Not public: `estimate`, `registered`, `resolver`, `advise`, `prepare`, `bytes`.
+
+`asOf` / `as_of` is one aware instant on `options`, `resolve`, `price`, and `products`. Omitted means now. The provider zone turns it into the provider date.
+
+`products()` lists live catalog rows for the provider date. Optional `countryCode` / `country_code` filters that zone. `options()` stays the priced candidates for a weight.
+
+`maxWeight` / `max_weight` follows live graph tiers that still have a price on the provider date.
+
+Resolve takes `envelope_id`. Identify takes envelope `format` or face `width`/`height`. Face fit stays on `envelope_ids`.
 
 `ProviderCapabilities` is facts only: `mark`, `track`, `wallet`.
 
@@ -136,7 +144,7 @@ Catalog `id` is concrete provider-scoped identity (the SDK may mint it). Do not 
 - `services` — requested `ServiceKind[]` (grouping). Example: `registered`. Never catalog ids.
 - `service_ids` / `serviceIds` — chosen catalog `Service.id` pins among options. Same role as `product_id`. Kind strings in this field are invalid. A pin’s `kind` must be in `services`.
 - `region_code` / `regionCode` (when relevant)
-- optional origin country, delivery preference, indemnity tier (already public)
+- optional origin country, delivery preference, indemnity tier
 
 Use `options(country_code, weight, envelope_id)` to list product candidates, then `resolve` with `product_id` and/or `services` (plus `service_ids` when more than one service option matches). `options` / `resolve` / `price` all use `country_code` / `countryCode` for destination country.
 
@@ -274,7 +282,7 @@ Adapter `MarkRequest` is internal only. It must not compete with `PortoMarkReque
 
 ## Notes
 
-- Address validation is `client.address.validate`. Dimensions validation uses an internal validation service.
+- Address validation is `client.address.validate`. Envelope face validation stays internal to `identify`.
 - Public `price()` takes destination facts (`country_code` / `countryCode`, weight). Product advice types (`Advice` / `Estimate`) are discovery helpers, not a second quote API.
 - **`PortoMark.wire`** is the integration that ran. `ExecutionParameters.wire` is an optional pin. `Porto` and `PortoMarkRequest` have no `wire`.
 - Physical constraint code is `PORTO_TOO_HEAVY` (weight-tier / zone max). There is no dimension PortoError until an independent physical-domain check exists.

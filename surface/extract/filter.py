@@ -55,6 +55,11 @@ def _symbol_allowed(name: str, allow: set[str]) -> bool:
     return bool({name, to_canonical(name)} & allow)
 
 
+def _closure_keys(policy: dict[str, Any]) -> set[str]:
+    raw = policy.get("closure_allow") or []
+    return _folded({str(item) for item in raw})
+
+
 def extra_symbols(raw: dict[str, Any], *, policy: dict[str, Any] | None = None) -> list[str]:
     """Root extract names that are not in allowlist_symbols (empty when unset)."""
     if policy is None:
@@ -66,9 +71,11 @@ def extra_symbols(raw: dict[str, Any], *, policy: dict[str, Any] | None = None) 
     symbols_in = raw.get("symbols") or {}
     if not isinstance(symbols_in, dict):
         return []
+    closure = _closure_keys(policy)
     for name in symbols_in:
-        if not _symbol_allowed(str(name), allow):
-            extras.append(str(name))
+        if _symbol_allowed(str(name), allow) or _symbol_allowed(str(name), closure):
+            continue
+        extras.append(str(name))
     return sorted(extras)
 
 
@@ -114,7 +121,11 @@ def filter_surface(raw: dict[str, Any], *, policy: dict[str, Any] | None = None)
     for name, payload in symbols_in.items():
         if not isinstance(payload, dict):
             continue
-        if allow is not None and not _symbol_allowed(str(name), allow):
+        if (
+            allow is not None
+            and not _symbol_allowed(str(name), allow)
+            and not _symbol_allowed(str(name), _closure_keys(policy))
+        ):
             continue
         symbols_out[str(name)] = filter_symbol(str(name), payload, policy)
     return {**raw, "symbols": symbols_out}

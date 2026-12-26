@@ -91,6 +91,8 @@ interface MatrixCase {
   weight: number;
   weightTierId: string;
   serviceIds: string[];
+  effectiveFrom?: string | null;
+  effectiveTo?: string | null;
 }
 
 interface GeneratedCaseRow {
@@ -100,28 +102,16 @@ interface GeneratedCaseRow {
   service_ids: string[];
   country_code: string;
   weight: number;
+  effective_from?: string | null;
+  effective_to?: string | null;
 }
 
 function casesJsonPath(): string {
-  return join(
-    repoRoot,
-    "resources",
-    "porto-features",
-    "porto_features",
-    "matrix",
-    "cases.generated.json",
-  );
+  return join(repoRoot, "matrix", "cases.generated.json");
 }
 
 function canaryYamlPath(): string {
-  return join(
-    repoRoot,
-    "resources",
-    "porto-features",
-    "porto_features",
-    "matrix",
-    "canary.yaml",
-  );
+  return join(repoRoot, "matrix", "canary.yaml");
 }
 
 function loadCanaryCaseIds(): string[] {
@@ -211,10 +201,22 @@ function buildCasesFromGeneratedJson(): MatrixCase[] | null {
       weight: row.weight,
       weightTierId: "W0020",
       serviceIds: row.service_ids ?? [],
+      effectiveFrom: row.effective_from ?? null,
+      effectiveTo: row.effective_to ?? null,
     }));
   } catch {
     return null;
   }
+}
+
+function providerToday(): string {
+  return new Intl.DateTimeFormat("en-CA", { timeZone: "Europe/Berlin" }).format(new Date());
+}
+
+function liveOn(on: string, start?: string | null, end?: string | null): boolean {
+  if (start && on < start) return false;
+  if (end && on >= end) return false;
+  return true;
 }
 
 function filterCasesForProfile(
@@ -222,6 +224,8 @@ function filterCasesForProfile(
   profileName: string,
   maxCases: number | null,
 ): MatrixCase[] {
+  const on = providerToday();
+  cases = cases.filter((row) => liveOn(on, row.effectiveFrom, row.effectiveTo));
   const profile = loadProfile(profileName);
   if (profileName === "canary") {
     const canaryIds = loadCanaryCaseIds();

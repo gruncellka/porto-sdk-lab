@@ -14,7 +14,9 @@ order_cells:
   - FRANKING_ZONE
   status: required
   refs:
-  - adapters/deutschepost/internetmarke.feature:Outline:stamp_order
+  - adapters/deutschepost/internetmarke/marks.feature:Outline:mark_order
+  effective_from: '2026-01-01'
+  effective_to: null
 - case_id: deutschepost.internetmarke.grossbrief.domestic.einschreiben
   provider: deutschepost
   adapter: internetmarke
@@ -27,7 +29,9 @@ order_cells:
   - FRANKING_ZONE
   status: required
   refs:
-  - adapters/deutschepost/internetmarke.feature:Outline:stamp_order
+  - adapters/deutschepost/internetmarke/marks.feature:Outline:mark_order
+  effective_from: '2026-01-01'
+  effective_to: null
 - case_id: deutschepost.internetmarke.grossbrief.domestic.einschreiben_einwurf
   provider: deutschepost
   adapter: internetmarke
@@ -40,7 +44,9 @@ order_cells:
   - FRANKING_ZONE
   status: required
   refs:
-  - adapters/deutschepost/internetmarke.feature:Outline:stamp_order
+  - adapters/deutschepost/internetmarke/marks.feature:Outline:mark_order
+  effective_from: '2026-01-01'
+  effective_to: null
 - case_id: deutschepost.internetmarke.grossbrief.domestic.einschreiben_rueckschein
   provider: deutschepost
   adapter: internetmarke
@@ -53,7 +59,9 @@ order_cells:
   - FRANKING_ZONE
   status: required
   refs:
-  - adapters/deutschepost/internetmarke.feature:Outline:stamp_order
+  - adapters/deutschepost/internetmarke/marks.feature:Outline:mark_order
+  effective_from: '2026-01-01'
+  effective_to: null
 - case_id: deutschepost.internetmarke.grossbrief.world
   provider: deutschepost
   adapter: internetmarke
@@ -65,7 +73,9 @@ order_cells:
   - FRANKING_ZONE
   status: required
   refs:
-  - adapters/deutschepost/internetmarke.feature:Outline:stamp_order
+  - adapters/deutschepost/internetmarke/marks.feature:Outline:mark_order
+  effective_from: '2026-01-01'
+  effective_to: null
 - case_id: deutschepost.internetmarke.grossbrief.world.einschreiben
   provider: deutschepost
   adapter: internetmarke
@@ -78,7 +88,9 @@ order_cells:
   - FRANKING_ZONE
   status: required
   refs:
-  - adapters/deutschepost/internetmarke.feature:Outline:stamp_order
+  - adapters/deutschepost/internetmarke/marks.feature:Outline:mark_order
+  effective_from: '2026-01-01'
+  effective_to: null
 - case_id: deutschepost.internetmarke.grossbrief.zone_1_eu
   provider: deutschepost
   adapter: internetmarke
@@ -90,7 +102,9 @@ order_cells:
   - FRANKING_ZONE
   status: required
   refs:
-  - adapters/deutschepost/internetmarke.feature:Outline:stamp_order
+  - adapters/deutschepost/internetmarke/marks.feature:Outline:mark_order
+  effective_from: '2026-01-01'
+  effective_to: null
 - case_id: deutschepost.internetmarke.grossbrief.zone_1_eu.einschreiben
   provider: deutschepost
   adapter: internetmarke
@@ -103,7 +117,9 @@ order_cells:
   - FRANKING_ZONE
   status: required
   refs:
-  - adapters/deutschepost/internetmarke.feature:Outline:stamp_order
+  - adapters/deutschepost/internetmarke/marks.feature:Outline:mark_order
+  effective_from: '2026-01-01'
+  effective_to: null
 - case_id: deutschepost.internetmarke.grossbrief.zone_2_europe
   provider: deutschepost
   adapter: internetmarke
@@ -115,7 +131,9 @@ order_cells:
   - FRANKING_ZONE
   status: required
   refs:
-  - adapters/deutschepost/internetmarke.feature:Outline:stamp_order
+  - adapters/deutschepost/internetmarke/marks.feature:Outline:mark_order
+  effective_from: '2026-01-01'
+  effective_to: null
 - case_id: deutschepost.internetmarke.grossbrief.zone_2_europe.einschreiben
   provider: deutschepost
   adapter: internetmarke
@@ -128,7 +146,9 @@ order_cells:
   - FRANKING_ZONE
   status: required
   refs:
-  - adapters/deutschepost/internetmarke.feature:Outline:stamp_order
+  - adapters/deutschepost/internetmarke/marks.feature:Outline:mark_order
+  effective_from: '2026-01-01'
+  effective_to: null
 - case_id: deutschepost.internetmarke.kompaktbrief.domestic
   provider: deutschepost
   adapter: internetmarke
@@ -140,7 +160,9 @@ order_cells:
   - FRANKING_ZONE
   status: required
   refs:
-  - adapters/deutschepost/internetmarke.feature:Outline:stamp_order
+  - adapters/deutschepost/internetmarke/marks.feature:Outline:mark_order
+  effective_from: '2026-01-01'
+  effective_to: null
 - case_id: deutschepost.internetmarke.kompaktbrief.domestic.einschreiben
   provider: deutschepost
   adapter: internetmarke
@@ -153,7 +175,9 @@ order_cells:
   - FRANKING_ZONE
   status: required
   refs:
-  - adapters/deutschepost/internetmarke.feature:Outline:stamp_order
+  - adapters/deutschepost/internetmarke/marks.feature:Outline:mark_order
+  effective_from: '2026-01-01'
+  effective_to: null
 - case_id: deutschepost.internetmarke.kompaktbrief.domestic.einschreiben_einwurf
   provider: deutschepost
   adapter: internetmarke
@@ -166,7 +190,9 @@ order_cells:
   - FRANKING_ZONE
   status: required
   refs:
-  - adapters/deutschepost/internetmarke.feature:Outline:stamp_order
+  - adapters/deutschepost/internetmarke/marks.feature:Outline:mark_order
+  effective_from: '2026-01-01'
+  effective_to: null
 - case_id: deutschepost.internetmarke.kompaktbrief.domestic.einschreiben_rueckschein
   provider: deutschepost
   adapter: internetmarke
@@ -179,7 +205,9 @@ order_cells:
   - FRANKING_ZONE
   status: required
   refs:
-  - adapters/deutschepost/internetmarke.feature:Outline:stamp_order
+  - adapters/deutschepost/internetmarke/marks.feature:Outline:mark_order
+  effective_from: '2026-01-01'
+  effective_to: null
 - case_id: deutschepost.internetmarke.kompaktbrief.world
   provider: deutschepost
   adapter: internetmarke
@@ -191,7 +219,9 @@ order_cells:
   - FRANKING_ZONE
   status: required
   refs:
-  - adapters/deutschepost/internetmarke.feature:Outline:stamp_order
+  - adapters/deutschepost/internetmarke/marks.feature:Outline:mark_order
+  effective_from: '2026-01-01'
+  effective_to: null
 - case_id: deutschepost.internetmarke.kompaktbrief.world.einschreiben
   provider: deutschepost
   adapter: internetmarke
@@ -204,7 +234,9 @@ order_cells:
   - FRANKING_ZONE
   status: required
   refs:
-  - adapters/deutschepost/internetmarke.feature:Outline:stamp_order
+  - adapters/deutschepost/internetmarke/marks.feature:Outline:mark_order
+  effective_from: '2026-01-01'
+  effective_to: null
 - case_id: deutschepost.internetmarke.kompaktbrief.zone_1_eu
   provider: deutschepost
   adapter: internetmarke
@@ -216,7 +248,9 @@ order_cells:
   - FRANKING_ZONE
   status: required
   refs:
-  - adapters/deutschepost/internetmarke.feature:Outline:stamp_order
+  - adapters/deutschepost/internetmarke/marks.feature:Outline:mark_order
+  effective_from: '2026-01-01'
+  effective_to: null
 - case_id: deutschepost.internetmarke.kompaktbrief.zone_1_eu.einschreiben
   provider: deutschepost
   adapter: internetmarke
@@ -229,7 +263,9 @@ order_cells:
   - FRANKING_ZONE
   status: required
   refs:
-  - adapters/deutschepost/internetmarke.feature:Outline:stamp_order
+  - adapters/deutschepost/internetmarke/marks.feature:Outline:mark_order
+  effective_from: '2026-01-01'
+  effective_to: null
 - case_id: deutschepost.internetmarke.kompaktbrief.zone_2_europe
   provider: deutschepost
   adapter: internetmarke
@@ -241,7 +277,9 @@ order_cells:
   - FRANKING_ZONE
   status: required
   refs:
-  - adapters/deutschepost/internetmarke.feature:Outline:stamp_order
+  - adapters/deutschepost/internetmarke/marks.feature:Outline:mark_order
+  effective_from: '2026-01-01'
+  effective_to: null
 - case_id: deutschepost.internetmarke.kompaktbrief.zone_2_europe.einschreiben
   provider: deutschepost
   adapter: internetmarke
@@ -254,7 +292,9 @@ order_cells:
   - FRANKING_ZONE
   status: required
   refs:
-  - adapters/deutschepost/internetmarke.feature:Outline:stamp_order
+  - adapters/deutschepost/internetmarke/marks.feature:Outline:mark_order
+  effective_from: '2026-01-01'
+  effective_to: null
 - case_id: deutschepost.internetmarke.maxibrief.domestic
   provider: deutschepost
   adapter: internetmarke
@@ -266,7 +306,9 @@ order_cells:
   - FRANKING_ZONE
   status: required
   refs:
-  - adapters/deutschepost/internetmarke.feature:Outline:stamp_order
+  - adapters/deutschepost/internetmarke/marks.feature:Outline:mark_order
+  effective_from: '2026-01-01'
+  effective_to: null
 - case_id: deutschepost.internetmarke.maxibrief.domestic.einschreiben
   provider: deutschepost
   adapter: internetmarke
@@ -279,7 +321,9 @@ order_cells:
   - FRANKING_ZONE
   status: required
   refs:
-  - adapters/deutschepost/internetmarke.feature:Outline:stamp_order
+  - adapters/deutschepost/internetmarke/marks.feature:Outline:mark_order
+  effective_from: '2026-01-01'
+  effective_to: null
 - case_id: deutschepost.internetmarke.maxibrief.domestic.einschreiben_einwurf
   provider: deutschepost
   adapter: internetmarke
@@ -292,7 +336,9 @@ order_cells:
   - FRANKING_ZONE
   status: required
   refs:
-  - adapters/deutschepost/internetmarke.feature:Outline:stamp_order
+  - adapters/deutschepost/internetmarke/marks.feature:Outline:mark_order
+  effective_from: '2026-01-01'
+  effective_to: null
 - case_id: deutschepost.internetmarke.maxibrief.domestic.einschreiben_rueckschein
   provider: deutschepost
   adapter: internetmarke
@@ -305,7 +351,9 @@ order_cells:
   - FRANKING_ZONE
   status: required
   refs:
-  - adapters/deutschepost/internetmarke.feature:Outline:stamp_order
+  - adapters/deutschepost/internetmarke/marks.feature:Outline:mark_order
+  effective_from: '2026-01-01'
+  effective_to: null
 - case_id: deutschepost.internetmarke.maxibrief.world
   provider: deutschepost
   adapter: internetmarke
@@ -317,7 +365,9 @@ order_cells:
   - FRANKING_ZONE
   status: required
   refs:
-  - adapters/deutschepost/internetmarke.feature:Outline:stamp_order
+  - adapters/deutschepost/internetmarke/marks.feature:Outline:mark_order
+  effective_from: '2026-01-01'
+  effective_to: '2027-01-01'
 - case_id: deutschepost.internetmarke.maxibrief.world.einschreiben
   provider: deutschepost
   adapter: internetmarke
@@ -330,7 +380,9 @@ order_cells:
   - FRANKING_ZONE
   status: required
   refs:
-  - adapters/deutschepost/internetmarke.feature:Outline:stamp_order
+  - adapters/deutschepost/internetmarke/marks.feature:Outline:mark_order
+  effective_from: '2026-01-01'
+  effective_to: '2027-01-01'
 - case_id: deutschepost.internetmarke.maxibrief.zone_1_eu
   provider: deutschepost
   adapter: internetmarke
@@ -342,7 +394,9 @@ order_cells:
   - FRANKING_ZONE
   status: required
   refs:
-  - adapters/deutschepost/internetmarke.feature:Outline:stamp_order
+  - adapters/deutschepost/internetmarke/marks.feature:Outline:mark_order
+  effective_from: '2026-01-01'
+  effective_to: '2027-01-01'
 - case_id: deutschepost.internetmarke.maxibrief.zone_1_eu.einschreiben
   provider: deutschepost
   adapter: internetmarke
@@ -355,7 +409,9 @@ order_cells:
   - FRANKING_ZONE
   status: required
   refs:
-  - adapters/deutschepost/internetmarke.feature:Outline:stamp_order
+  - adapters/deutschepost/internetmarke/marks.feature:Outline:mark_order
+  effective_from: '2026-01-01'
+  effective_to: '2027-01-01'
 - case_id: deutschepost.internetmarke.maxibrief.zone_2_europe
   provider: deutschepost
   adapter: internetmarke
@@ -367,7 +423,9 @@ order_cells:
   - FRANKING_ZONE
   status: required
   refs:
-  - adapters/deutschepost/internetmarke.feature:Outline:stamp_order
+  - adapters/deutschepost/internetmarke/marks.feature:Outline:mark_order
+  effective_from: '2026-01-01'
+  effective_to: '2027-01-01'
 - case_id: deutschepost.internetmarke.maxibrief.zone_2_europe.einschreiben
   provider: deutschepost
   adapter: internetmarke
@@ -380,7 +438,9 @@ order_cells:
   - FRANKING_ZONE
   status: required
   refs:
-  - adapters/deutschepost/internetmarke.feature:Outline:stamp_order
+  - adapters/deutschepost/internetmarke/marks.feature:Outline:mark_order
+  effective_from: '2026-01-01'
+  effective_to: '2027-01-01'
 - case_id: deutschepost.internetmarke.maxibrief_ausland.world
   provider: deutschepost
   adapter: internetmarke
@@ -392,7 +452,9 @@ order_cells:
   - FRANKING_ZONE
   status: required
   refs:
-  - adapters/deutschepost/internetmarke.feature:Outline:stamp_order
+  - adapters/deutschepost/internetmarke/marks.feature:Outline:mark_order
+  effective_from: '2026-01-01'
+  effective_to: '2027-01-01'
 - case_id: deutschepost.internetmarke.maxibrief_ausland.world.einschreiben
   provider: deutschepost
   adapter: internetmarke
@@ -405,7 +467,9 @@ order_cells:
   - FRANKING_ZONE
   status: required
   refs:
-  - adapters/deutschepost/internetmarke.feature:Outline:stamp_order
+  - adapters/deutschepost/internetmarke/marks.feature:Outline:mark_order
+  effective_from: '2026-01-01'
+  effective_to: '2027-01-01'
 - case_id: deutschepost.internetmarke.maxibrief_ausland.zone_1_eu
   provider: deutschepost
   adapter: internetmarke
@@ -417,7 +481,9 @@ order_cells:
   - FRANKING_ZONE
   status: required
   refs:
-  - adapters/deutschepost/internetmarke.feature:Outline:stamp_order
+  - adapters/deutschepost/internetmarke/marks.feature:Outline:mark_order
+  effective_from: '2026-01-01'
+  effective_to: '2027-01-01'
 - case_id: deutschepost.internetmarke.maxibrief_ausland.zone_1_eu.einschreiben
   provider: deutschepost
   adapter: internetmarke
@@ -430,7 +496,9 @@ order_cells:
   - FRANKING_ZONE
   status: required
   refs:
-  - adapters/deutschepost/internetmarke.feature:Outline:stamp_order
+  - adapters/deutschepost/internetmarke/marks.feature:Outline:mark_order
+  effective_from: '2026-01-01'
+  effective_to: '2027-01-01'
 - case_id: deutschepost.internetmarke.maxibrief_ausland.zone_2_europe
   provider: deutschepost
   adapter: internetmarke
@@ -442,7 +510,9 @@ order_cells:
   - FRANKING_ZONE
   status: required
   refs:
-  - adapters/deutschepost/internetmarke.feature:Outline:stamp_order
+  - adapters/deutschepost/internetmarke/marks.feature:Outline:mark_order
+  effective_from: '2026-01-01'
+  effective_to: '2027-01-01'
 - case_id: deutschepost.internetmarke.maxibrief_ausland.zone_2_europe.einschreiben
   provider: deutschepost
   adapter: internetmarke
@@ -455,7 +525,96 @@ order_cells:
   - FRANKING_ZONE
   status: required
   refs:
-  - adapters/deutschepost/internetmarke.feature:Outline:stamp_order
+  - adapters/deutschepost/internetmarke/marks.feature:Outline:mark_order
+  effective_from: '2026-01-01'
+  effective_to: '2027-01-01'
+- case_id: deutschepost.internetmarke.midibrief.world
+  provider: deutschepost
+  adapter: internetmarke
+  product_id: midibrief
+  zone_id: world
+  service_ids: []
+  layout_profiles:
+  - ADDRESS_ZONE
+  - FRANKING_ZONE
+  status: required
+  refs:
+  - adapters/deutschepost/internetmarke/marks.feature:Outline:mark_order
+  effective_from: '2027-01-01'
+  effective_to: null
+- case_id: deutschepost.internetmarke.midibrief.world.einschreiben
+  provider: deutschepost
+  adapter: internetmarke
+  product_id: midibrief
+  zone_id: world
+  service_ids:
+  - einschreiben
+  layout_profiles:
+  - ADDRESS_ZONE
+  - FRANKING_ZONE
+  status: required
+  refs:
+  - adapters/deutschepost/internetmarke/marks.feature:Outline:mark_order
+  effective_from: '2027-01-01'
+  effective_to: null
+- case_id: deutschepost.internetmarke.midibrief.zone_1_eu
+  provider: deutschepost
+  adapter: internetmarke
+  product_id: midibrief
+  zone_id: zone_1_eu
+  service_ids: []
+  layout_profiles:
+  - ADDRESS_ZONE
+  - FRANKING_ZONE
+  status: required
+  refs:
+  - adapters/deutschepost/internetmarke/marks.feature:Outline:mark_order
+  effective_from: '2027-01-01'
+  effective_to: null
+- case_id: deutschepost.internetmarke.midibrief.zone_1_eu.einschreiben
+  provider: deutschepost
+  adapter: internetmarke
+  product_id: midibrief
+  zone_id: zone_1_eu
+  service_ids:
+  - einschreiben
+  layout_profiles:
+  - ADDRESS_ZONE
+  - FRANKING_ZONE
+  status: required
+  refs:
+  - adapters/deutschepost/internetmarke/marks.feature:Outline:mark_order
+  effective_from: '2027-01-01'
+  effective_to: null
+- case_id: deutschepost.internetmarke.midibrief.zone_2_europe
+  provider: deutschepost
+  adapter: internetmarke
+  product_id: midibrief
+  zone_id: zone_2_europe
+  service_ids: []
+  layout_profiles:
+  - ADDRESS_ZONE
+  - FRANKING_ZONE
+  status: required
+  refs:
+  - adapters/deutschepost/internetmarke/marks.feature:Outline:mark_order
+  effective_from: '2027-01-01'
+  effective_to: null
+- case_id: deutschepost.internetmarke.midibrief.zone_2_europe.einschreiben
+  provider: deutschepost
+  adapter: internetmarke
+  product_id: midibrief
+  zone_id: zone_2_europe
+  service_ids:
+  - einschreiben
+  layout_profiles:
+  - ADDRESS_ZONE
+  - FRANKING_ZONE
+  status: required
+  refs:
+  - adapters/deutschepost/internetmarke/marks.feature:Outline:mark_order
+  effective_from: '2027-01-01'
+  effective_to: null
 - case_id: deutschepost.internetmarke.standardbrief.domestic
   provider: deutschepost
   adapter: internetmarke
@@ -467,7 +626,9 @@ order_cells:
   - FRANKING_ZONE
   status: required
   refs:
-  - adapters/deutschepost/internetmarke.feature:Outline:stamp_order
+  - adapters/deutschepost/internetmarke/marks.feature:Outline:mark_order
+  effective_from: '2026-01-01'
+  effective_to: null
 - case_id: deutschepost.internetmarke.standardbrief.domestic.einschreiben
   provider: deutschepost
   adapter: internetmarke
@@ -480,7 +641,9 @@ order_cells:
   - FRANKING_ZONE
   status: required
   refs:
-  - adapters/deutschepost/internetmarke.feature:Outline:stamp_order
+  - adapters/deutschepost/internetmarke/marks.feature:Outline:mark_order
+  effective_from: '2026-01-01'
+  effective_to: null
 - case_id: deutschepost.internetmarke.standardbrief.domestic.einschreiben_einwurf
   provider: deutschepost
   adapter: internetmarke
@@ -493,7 +656,9 @@ order_cells:
   - FRANKING_ZONE
   status: required
   refs:
-  - adapters/deutschepost/internetmarke.feature:Outline:stamp_order
+  - adapters/deutschepost/internetmarke/marks.feature:Outline:mark_order
+  effective_from: '2026-01-01'
+  effective_to: null
 - case_id: deutschepost.internetmarke.standardbrief.domestic.einschreiben_rueckschein
   provider: deutschepost
   adapter: internetmarke
@@ -506,7 +671,9 @@ order_cells:
   - FRANKING_ZONE
   status: required
   refs:
-  - adapters/deutschepost/internetmarke.feature:Outline:stamp_order
+  - adapters/deutschepost/internetmarke/marks.feature:Outline:mark_order
+  effective_from: '2026-01-01'
+  effective_to: null
 - case_id: deutschepost.internetmarke.standardbrief.world
   provider: deutschepost
   adapter: internetmarke
@@ -518,7 +685,9 @@ order_cells:
   - FRANKING_ZONE
   status: required
   refs:
-  - adapters/deutschepost/internetmarke.feature:Outline:stamp_order
+  - adapters/deutschepost/internetmarke/marks.feature:Outline:mark_order
+  effective_from: '2026-01-01'
+  effective_to: null
 - case_id: deutschepost.internetmarke.standardbrief.world.einschreiben
   provider: deutschepost
   adapter: internetmarke
@@ -531,7 +700,9 @@ order_cells:
   - FRANKING_ZONE
   status: required
   refs:
-  - adapters/deutschepost/internetmarke.feature:Outline:stamp_order
+  - adapters/deutschepost/internetmarke/marks.feature:Outline:mark_order
+  effective_from: '2026-01-01'
+  effective_to: null
 - case_id: deutschepost.internetmarke.standardbrief.zone_1_eu
   provider: deutschepost
   adapter: internetmarke
@@ -543,7 +714,9 @@ order_cells:
   - FRANKING_ZONE
   status: required
   refs:
-  - adapters/deutschepost/internetmarke.feature:Outline:stamp_order
+  - adapters/deutschepost/internetmarke/marks.feature:Outline:mark_order
+  effective_from: '2026-01-01'
+  effective_to: null
 - case_id: deutschepost.internetmarke.standardbrief.zone_1_eu.einschreiben
   provider: deutschepost
   adapter: internetmarke
@@ -556,7 +729,9 @@ order_cells:
   - FRANKING_ZONE
   status: required
   refs:
-  - adapters/deutschepost/internetmarke.feature:Outline:stamp_order
+  - adapters/deutschepost/internetmarke/marks.feature:Outline:mark_order
+  effective_from: '2026-01-01'
+  effective_to: null
 - case_id: deutschepost.internetmarke.standardbrief.zone_2_europe
   provider: deutschepost
   adapter: internetmarke
@@ -568,7 +743,9 @@ order_cells:
   - FRANKING_ZONE
   status: required
   refs:
-  - adapters/deutschepost/internetmarke.feature:Outline:stamp_order
+  - adapters/deutschepost/internetmarke/marks.feature:Outline:mark_order
+  effective_from: '2026-01-01'
+  effective_to: null
 - case_id: deutschepost.internetmarke.standardbrief.zone_2_europe.einschreiben
   provider: deutschepost
   adapter: internetmarke
@@ -581,5 +758,7 @@ order_cells:
   - FRANKING_ZONE
   status: required
   refs:
-  - adapters/deutschepost/internetmarke.feature:Outline:stamp_order
-generated_at: '2026-08-28T21:10:44Z'
+  - adapters/deutschepost/internetmarke/marks.feature:Outline:mark_order
+  effective_from: '2026-01-01'
+  effective_to: null
+generated_at: '2026-12-25T17:34:30Z'

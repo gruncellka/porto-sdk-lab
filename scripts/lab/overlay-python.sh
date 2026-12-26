@@ -23,7 +23,7 @@ if [ ! -x .venv/bin/python ]; then
     "$PYTHON_BOOT" -m venv .venv
     .venv/bin/pip install -q -U pip
 fi
+.venv/bin/pip install -e ".[dev]"
 .venv/bin/pip install -e "$DATA"
 .venv/bin/pip install -e "$FEATURES"
-.venv/bin/pip install -e ".[dev]"
 echo "Python SDK lab package mode linked (Lab-owned)."

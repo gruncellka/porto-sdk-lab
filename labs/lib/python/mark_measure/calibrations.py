@@ -34,8 +34,8 @@ def find_calibration(
         if not isinstance(row, dict):
             continue
         if (
-            str(row.get("integration")) == integration
-            and str(row.get("voucher_layout")) == voucher_layout
+            str(row.get("wire")) == integration
+            and str(row.get("mark_profile")) == voucher_layout
             and str(row.get("mime_type")) == mime_type
             and int(row.get("dpi") or 0) == dpi
         ):
