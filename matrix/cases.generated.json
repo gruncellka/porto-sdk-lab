@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "source": "porto-data graph.edges.wire",
-  "generated_at": "2026-08-28T21:10:44Z",
+  "generated_at": "2026-12-25T17:34:30Z",
   "cases": [
     {
       "case_id": "deutschepost.internetmarke.grossbrief.domestic",
@@ -9,7 +9,9 @@
       "zone_id": "domestic",
       "service_ids": [],
       "country_code": "DE",
-      "weight": 1
+      "weight": 51,
+      "effective_from": "2026-01-01",
+      "effective_to": null
     },
     {
       "case_id": "deutschepost.internetmarke.grossbrief.domestic.einschreiben",
@@ -19,7 +21,9 @@
         "einschreiben"
       ],
       "country_code": "DE",
-      "weight": 1
+      "weight": 51,
+      "effective_from": "2026-01-01",
+      "effective_to": null
     },
     {
       "case_id": "deutschepost.internetmarke.grossbrief.domestic.einschreiben_einwurf",
@@ -29,7 +33,9 @@
         "einschreiben_einwurf"
       ],
       "country_code": "DE",
-      "weight": 1
+      "weight": 51,
+      "effective_from": "2026-01-01",
+      "effective_to": null
     },
     {
       "case_id": "deutschepost.internetmarke.grossbrief.domestic.einschreiben_rueckschein",
@@ -39,7 +45,9 @@
         "einschreiben_rueckschein"
       ],
       "country_code": "DE",
-      "weight": 1
+      "weight": 51,
+      "effective_from": "2026-01-01",
+      "effective_to": null
     },
     {
       "case_id": "deutschepost.internetmarke.grossbrief.world",
@@ -47,7 +55,9 @@
       "zone_id": "world",
       "service_ids": [],
       "country_code": "US",
-      "weight": 1
+      "weight": 51,
+      "effective_from": "2026-01-01",
+      "effective_to": null
     },
     {
       "case_id": "deutschepost.internetmarke.grossbrief.world.einschreiben",
@@ -57,7 +67,9 @@
         "einschreiben"
       ],
       "country_code": "US",
-      "weight": 1
+      "weight": 51,
+      "effective_from": "2026-01-01",
+      "effective_to": null
     },
     {
       "case_id": "deutschepost.internetmarke.grossbrief.zone_1_eu",
@@ -65,7 +77,9 @@
       "zone_id": "zone_1_eu",
       "service_ids": [],
       "country_code": "FR",
-      "weight": 1
+      "weight": 51,
+      "effective_from": "2026-01-01",
+      "effective_to": null
     },
     {
       "case_id": "deutschepost.internetmarke.grossbrief.zone_1_eu.einschreiben",
@@ -75,7 +89,9 @@
         "einschreiben"
       ],
       "country_code": "FR",
-      "weight": 1
+      "weight": 51,
+      "effective_from": "2026-01-01",
+      "effective_to": null
     },
     {
       "case_id": "deutschepost.internetmarke.grossbrief.zone_2_europe",
@@ -83,7 +99,9 @@
       "zone_id": "zone_2_europe",
       "service_ids": [],
       "country_code": "UA",
-      "weight": 1
+      "weight": 51,
+      "effective_from": "2026-01-01",
+      "effective_to": null
     },
     {
       "case_id": "deutschepost.internetmarke.grossbrief.zone_2_europe.einschreiben",
@@ -93,7 +111,9 @@
         "einschreiben"
       ],
       "country_code": "UA",
-      "weight": 1
+      "weight": 51,
+      "effective_from": "2026-01-01",
+      "effective_to": null
     },
     {
       "case_id": "deutschepost.internetmarke.kompaktbrief.domestic",
@@ -101,7 +121,9 @@
       "zone_id": "domestic",
       "service_ids": [],
       "country_code": "DE",
-      "weight": 1
+      "weight": 21,
+      "effective_from": "2026-01-01",
+      "effective_to": null
     },
     {
       "case_id": "deutschepost.internetmarke.kompaktbrief.domestic.einschreiben",
@@ -111,7 +133,9 @@
         "einschreiben"
       ],
       "country_code": "DE",
-      "weight": 1
+      "weight": 21,
+      "effective_from": "2026-01-01",
+      "effective_to": null
     },
     {
       "case_id": "deutschepost.internetmarke.kompaktbrief.domestic.einschreiben_einwurf",
@@ -121,7 +145,9 @@
         "einschreiben_einwurf"
       ],
       "country_code": "DE",
-      "weight": 1
+      "weight": 21,
+      "effective_from": "2026-01-01",
+      "effective_to": null
     },
     {
       "case_id": "deutschepost.internetmarke.kompaktbrief.domestic.einschreiben_rueckschein",
@@ -131,7 +157,9 @@
         "einschreiben_rueckschein"
       ],
       "country_code": "DE",
-      "weight": 1
+      "weight": 21,
+      "effective_from": "2026-01-01",
+      "effective_to": null
     },
     {
       "case_id": "deutschepost.internetmarke.kompaktbrief.world",
@@ -139,7 +167,9 @@
       "zone_id": "world",
       "service_ids": [],
       "country_code": "US",
-      "weight": 1
+      "weight": 21,
+      "effective_from": "2026-01-01",
+      "effective_to": null
     },
     {
       "case_id": "deutschepost.internetmarke.kompaktbrief.world.einschreiben",
@@ -149,7 +179,9 @@
         "einschreiben"
       ],
       "country_code": "US",
-      "weight": 1
+      "weight": 21,
+      "effective_from": "2026-01-01",
+      "effective_to": null
     },
     {
       "case_id": "deutschepost.internetmarke.kompaktbrief.zone_1_eu",
@@ -157,7 +189,9 @@
       "zone_id": "zone_1_eu",
       "service_ids": [],
       "country_code": "FR",
-      "weight": 1
+      "weight": 21,
+      "effective_from": "2026-01-01",
+      "effective_to": null
     },
     {
       "case_id": "deutschepost.internetmarke.kompaktbrief.zone_1_eu.einschreiben",
@@ -167,7 +201,9 @@
         "einschreiben"
       ],
       "country_code": "FR",
-      "weight": 1
+      "weight": 21,
+      "effective_from": "2026-01-01",
+      "effective_to": null
     },
     {
       "case_id": "deutschepost.internetmarke.kompaktbrief.zone_2_europe",
@@ -175,7 +211,9 @@
       "zone_id": "zone_2_europe",
       "service_ids": [],
       "country_code": "UA",
-      "weight": 1
+      "weight": 21,
+      "effective_from": "2026-01-01",
+      "effective_to": null
     },
     {
       "case_id": "deutschepost.internetmarke.kompaktbrief.zone_2_europe.einschreiben",
@@ -185,7 +223,9 @@
         "einschreiben"
       ],
       "country_code": "UA",
-      "weight": 1
+      "weight": 21,
+      "effective_from": "2026-01-01",
+      "effective_to": null
     },
     {
       "case_id": "deutschepost.internetmarke.maxibrief.domestic",
@@ -193,7 +233,9 @@
       "zone_id": "domestic",
       "service_ids": [],
       "country_code": "DE",
-      "weight": 1
+      "weight": 501,
+      "effective_from": "2026-01-01",
+      "effective_to": null
     },
     {
       "case_id": "deutschepost.internetmarke.maxibrief.domestic.einschreiben",
@@ -203,7 +245,9 @@
         "einschreiben"
       ],
       "country_code": "DE",
-      "weight": 1
+      "weight": 501,
+      "effective_from": "2026-01-01",
+      "effective_to": null
     },
     {
       "case_id": "deutschepost.internetmarke.maxibrief.domestic.einschreiben_einwurf",
@@ -213,7 +257,9 @@
         "einschreiben_einwurf"
       ],
       "country_code": "DE",
-      "weight": 1
+      "weight": 501,
+      "effective_from": "2026-01-01",
+      "effective_to": null
     },
     {
       "case_id": "deutschepost.internetmarke.maxibrief.domestic.einschreiben_rueckschein",
@@ -223,7 +269,9 @@
         "einschreiben_rueckschein"
       ],
       "country_code": "DE",
-      "weight": 1
+      "weight": 501,
+      "effective_from": "2026-01-01",
+      "effective_to": null
     },
     {
       "case_id": "deutschepost.internetmarke.maxibrief.world",
@@ -231,7 +279,9 @@
       "zone_id": "world",
       "service_ids": [],
       "country_code": "US",
-      "weight": 1
+      "weight": 501,
+      "effective_from": "2026-01-01",
+      "effective_to": "2027-01-01"
     },
     {
       "case_id": "deutschepost.internetmarke.maxibrief.world.einschreiben",
@@ -241,7 +291,9 @@
         "einschreiben"
       ],
       "country_code": "US",
-      "weight": 1
+      "weight": 501,
+      "effective_from": "2026-01-01",
+      "effective_to": "2027-01-01"
     },
     {
       "case_id": "deutschepost.internetmarke.maxibrief.zone_1_eu",
@@ -249,7 +301,9 @@
       "zone_id": "zone_1_eu",
       "service_ids": [],
       "country_code": "FR",
-      "weight": 1
+      "weight": 501,
+      "effective_from": "2026-01-01",
+      "effective_to": "2027-01-01"
     },
     {
       "case_id": "deutschepost.internetmarke.maxibrief.zone_1_eu.einschreiben",
@@ -259,7 +313,9 @@
         "einschreiben"
       ],
       "country_code": "FR",
-      "weight": 1
+      "weight": 501,
+      "effective_from": "2026-01-01",
+      "effective_to": "2027-01-01"
     },
     {
       "case_id": "deutschepost.internetmarke.maxibrief.zone_2_europe",
@@ -267,7 +323,9 @@
       "zone_id": "zone_2_europe",
       "service_ids": [],
       "country_code": "UA",
-      "weight": 1
+      "weight": 501,
+      "effective_from": "2026-01-01",
+      "effective_to": "2027-01-01"
     },
     {
       "case_id": "deutschepost.internetmarke.maxibrief.zone_2_europe.einschreiben",
@@ -277,7 +335,9 @@
         "einschreiben"
       ],
       "country_code": "UA",
-      "weight": 1
+      "weight": 501,
+      "effective_from": "2026-01-01",
+      "effective_to": "2027-01-01"
     },
     {
       "case_id": "deutschepost.internetmarke.maxibrief_ausland.world",
@@ -285,7 +345,9 @@
       "zone_id": "world",
       "service_ids": [],
       "country_code": "US",
-      "weight": 1
+      "weight": 1001,
+      "effective_from": "2026-01-01",
+      "effective_to": "2027-01-01"
     },
     {
       "case_id": "deutschepost.internetmarke.maxibrief_ausland.world.einschreiben",
@@ -295,7 +357,9 @@
         "einschreiben"
       ],
       "country_code": "US",
-      "weight": 1
+      "weight": 1001,
+      "effective_from": "2026-01-01",
+      "effective_to": "2027-01-01"
     },
     {
       "case_id": "deutschepost.internetmarke.maxibrief_ausland.zone_1_eu",
@@ -303,7 +367,9 @@
       "zone_id": "zone_1_eu",
       "service_ids": [],
       "country_code": "FR",
-      "weight": 1
+      "weight": 1001,
+      "effective_from": "2026-01-01",
+      "effective_to": "2027-01-01"
     },
     {
       "case_id": "deutschepost.internetmarke.maxibrief_ausland.zone_1_eu.einschreiben",
@@ -313,7 +379,9 @@
         "einschreiben"
       ],
       "country_code": "FR",
-      "weight": 1
+      "weight": 1001,
+      "effective_from": "2026-01-01",
+      "effective_to": "2027-01-01"
     },
     {
       "case_id": "deutschepost.internetmarke.maxibrief_ausland.zone_2_europe",
@@ -321,7 +389,9 @@
       "zone_id": "zone_2_europe",
       "service_ids": [],
       "country_code": "UA",
-      "weight": 1
+      "weight": 1001,
+      "effective_from": "2026-01-01",
+      "effective_to": "2027-01-01"
     },
     {
       "case_id": "deutschepost.internetmarke.maxibrief_ausland.zone_2_europe.einschreiben",
@@ -331,7 +401,75 @@
         "einschreiben"
       ],
       "country_code": "UA",
-      "weight": 1
+      "weight": 1001,
+      "effective_from": "2026-01-01",
+      "effective_to": "2027-01-01"
+    },
+    {
+      "case_id": "deutschepost.internetmarke.midibrief.world",
+      "product_id": "midibrief",
+      "zone_id": "world",
+      "service_ids": [],
+      "country_code": "US",
+      "weight": 51,
+      "effective_from": "2027-01-01",
+      "effective_to": null
+    },
+    {
+      "case_id": "deutschepost.internetmarke.midibrief.world.einschreiben",
+      "product_id": "midibrief",
+      "zone_id": "world",
+      "service_ids": [
+        "einschreiben"
+      ],
+      "country_code": "US",
+      "weight": 51,
+      "effective_from": "2027-01-01",
+      "effective_to": null
+    },
+    {
+      "case_id": "deutschepost.internetmarke.midibrief.zone_1_eu",
+      "product_id": "midibrief",
+      "zone_id": "zone_1_eu",
+      "service_ids": [],
+      "country_code": "FR",
+      "weight": 51,
+      "effective_from": "2027-01-01",
+      "effective_to": null
+    },
+    {
+      "case_id": "deutschepost.internetmarke.midibrief.zone_1_eu.einschreiben",
+      "product_id": "midibrief",
+      "zone_id": "zone_1_eu",
+      "service_ids": [
+        "einschreiben"
+      ],
+      "country_code": "FR",
+      "weight": 51,
+      "effective_from": "2027-01-01",
+      "effective_to": null
+    },
+    {
+      "case_id": "deutschepost.internetmarke.midibrief.zone_2_europe",
+      "product_id": "midibrief",
+      "zone_id": "zone_2_europe",
+      "service_ids": [],
+      "country_code": "UA",
+      "weight": 51,
+      "effective_from": "2027-01-01",
+      "effective_to": null
+    },
+    {
+      "case_id": "deutschepost.internetmarke.midibrief.zone_2_europe.einschreiben",
+      "product_id": "midibrief",
+      "zone_id": "zone_2_europe",
+      "service_ids": [
+        "einschreiben"
+      ],
+      "country_code": "UA",
+      "weight": 51,
+      "effective_from": "2027-01-01",
+      "effective_to": null
     },
     {
       "case_id": "deutschepost.internetmarke.standardbrief.domestic",
@@ -339,7 +477,9 @@
       "zone_id": "domestic",
       "service_ids": [],
       "country_code": "DE",
-      "weight": 1
+      "weight": 1,
+      "effective_from": "2026-01-01",
+      "effective_to": null
     },
     {
       "case_id": "deutschepost.internetmarke.standardbrief.domestic.einschreiben",
@@ -349,7 +489,9 @@
         "einschreiben"
       ],
       "country_code": "DE",
-      "weight": 1
+      "weight": 1,
+      "effective_from": "2026-01-01",
+      "effective_to": null
     },
     {
       "case_id": "deutschepost.internetmarke.standardbrief.domestic.einschreiben_einwurf",
@@ -359,7 +501,9 @@
         "einschreiben_einwurf"
       ],
       "country_code": "DE",
-      "weight": 1
+      "weight": 1,
+      "effective_from": "2026-01-01",
+      "effective_to": null
     },
     {
       "case_id": "deutschepost.internetmarke.standardbrief.domestic.einschreiben_rueckschein",
@@ -369,7 +513,9 @@
         "einschreiben_rueckschein"
       ],
       "country_code": "DE",
-      "weight": 1
+      "weight": 1,
+      "effective_from": "2026-01-01",
+      "effective_to": null
     },
     {
       "case_id": "deutschepost.internetmarke.standardbrief.world",
@@ -377,7 +523,9 @@
       "zone_id": "world",
       "service_ids": [],
       "country_code": "US",
-      "weight": 1
+      "weight": 1,
+      "effective_from": "2026-01-01",
+      "effective_to": null
     },
     {
       "case_id": "deutschepost.internetmarke.standardbrief.world.einschreiben",
@@ -387,7 +535,9 @@
         "einschreiben"
       ],
       "country_code": "US",
-      "weight": 1
+      "weight": 1,
+      "effective_from": "2026-01-01",
+      "effective_to": null
     },
     {
       "case_id": "deutschepost.internetmarke.standardbrief.zone_1_eu",
@@ -395,7 +545,9 @@
       "zone_id": "zone_1_eu",
       "service_ids": [],
       "country_code": "FR",
-      "weight": 1
+      "weight": 1,
+      "effective_from": "2026-01-01",
+      "effective_to": null
     },
     {
       "case_id": "deutschepost.internetmarke.standardbrief.zone_1_eu.einschreiben",
@@ -405,7 +557,9 @@
         "einschreiben"
       ],
       "country_code": "FR",
-      "weight": 1
+      "weight": 1,
+      "effective_from": "2026-01-01",
+      "effective_to": null
     },
     {
       "case_id": "deutschepost.internetmarke.standardbrief.zone_2_europe",
@@ -413,7 +567,9 @@
       "zone_id": "zone_2_europe",
       "service_ids": [],
       "country_code": "UA",
-      "weight": 1
+      "weight": 1,
+      "effective_from": "2026-01-01",
+      "effective_to": null
     },
     {
       "case_id": "deutschepost.internetmarke.standardbrief.zone_2_europe.einschreiben",
@@ -423,7 +579,9 @@
         "einschreiben"
       ],
       "country_code": "UA",
-      "weight": 1
+      "weight": 1,
+      "effective_from": "2026-01-01",
+      "effective_to": null
     }
   ]
 }

@@ -224,7 +224,12 @@ def parity_differences(
     required_null = _required_null_keys(load_contract())
     differences: list[dict[str, Any]] = []
 
+    closure = {str(item) for item in (load_contract().get("closure_allow") or [])}
+    closure |= {to_canonical(item) for item in closure}
+
     for name in sorted(set(py) - set(ts)):
+        if name in closure:
+            continue
         differences.append(
             _diff(
                 concept=name,
@@ -235,6 +240,8 @@ def parity_differences(
             )
         )
     for name in sorted(set(ts) - set(py)):
+        if name in closure:
+            continue
         differences.append(
             _diff(
                 concept=name,

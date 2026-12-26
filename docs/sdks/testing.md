@@ -61,7 +61,7 @@ Gherkin phrasing: [porto-features vocabulary](../../resources/porto-features/doc
 | Module | Domain |
 | --- | --- |
 | `resolution` | resolve the letter, destination, product id, delivery hint |
-| `products` | list product options |
+| `products` | list product options, catalog `products()`, envelope `match` |
 | `services` | service kind / catalog id |
 | `pricing` | `price()`, zone + product quotes |
 | `marks` | mark requires / create mark (offline contract) |

@@ -34,7 +34,6 @@ allowlist_symbols:
   - PortoMarkRequest
   - PortoMark
   - Address
-  - Dimensions
   - ProductOption
   - ServiceOption
   - Advice
@@ -66,6 +65,8 @@ allowlist_symbols:
   - ProviderCapabilities
   - Pricing
   - PriceInput
+  - ListProductsInput
+  - ListProductOptionsInput
   - PriceComponent
   - CapabilityState
   - Match
@@ -84,7 +85,7 @@ allowlist_symbols:
 
 # Deny member names. Filter folds snake_case → camelCase, so list one spelling.
 # Pydantic / Error internals on types that have no member allowlist (Address, Porto, …).
-# Retired 0.0.1 verbs (advise, prepare, bytes, registered, match, …) are excluded by
+# Retired 0.0.1 verbs (advise, prepare, bytes, registered, …) are excluded by
 # allowlist_by_symbol on PortoClient / ProviderClient / Envelopes / Restrictions / PortoConfig /
 # ProviderCapabilities — do not repeat them here.
 denylist_global:
@@ -129,6 +130,7 @@ allowlist_by_symbol:
     - layout
     - identify
     - getMark
+    - match
   Restrictions:
     - impact
     - legal
@@ -136,6 +138,7 @@ allowlist_by_symbol:
   ProviderClient:
     - resolve
     - options
+    - products
     - price
     - mark
     - track
@@ -202,6 +205,7 @@ closure_allow:
   - Seconds
   - IdentifyEnvelopeInput
   - ListProductOptionsInput
+  - ListProductsInput
   - ServiceOption
   - RestrictionJurisdiction
   - JurisdictionInstrument

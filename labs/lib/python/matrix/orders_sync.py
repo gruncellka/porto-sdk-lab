@@ -27,6 +27,8 @@ WIRE_CELL_FIELDS = (
     "layout_profiles",
     "status",
     "refs",
+    "effective_from",
+    "effective_to",
 )
 
 
@@ -49,6 +51,69 @@ class OrderCell:
     product_id: str
     zone_id: str
     service_ids: tuple[str, ...]
+    effective_from: str | None = None
+    effective_to: str | None = None
+
+
+def _later(left: str | None, right: str | None) -> str | None:
+    if not left:
+        return right
+    if not right:
+        return left
+    return max(left, right)
+
+
+def _earlier(left: str | None, right: str | None) -> str | None:
+    if not left:
+        return right
+    if not right:
+        return left
+    return min(left, right)
+
+
+def live_on(on: str, start: str | None, end: str | None) -> bool:
+    """Half-open provider date: start inclusive, end exclusive."""
+    if start and on < start:
+        return False
+    return not (end and on >= end)
+
+
+def _wire_span(raw: Any) -> tuple[str | None, str | None]:
+    if not isinstance(raw, list):
+        return None, None
+    starts: list[str] = []
+    ends: list[str | None] = []
+    for row in raw:
+        if not isinstance(row, dict) or row.get("code") is None:
+            continue
+        start = row.get("effective_from")
+        if isinstance(start, str) and start:
+            starts.append(start)
+        ends.append(row.get("effective_to") if isinstance(row.get("effective_to"), str) else None)
+    start = min(starts) if starts else None
+    closed = [item for item in ends if item is not None]
+    end = None if any(item is None for item in ends) else (max(closed) if closed else None)
+    return start, end
+
+
+def load_product_life(path: Path) -> dict[str, tuple[str | None, str | None]]:
+    if not path.is_file():
+        return {}
+    data = json.loads(path.read_text(encoding="utf-8"))
+    rows = data.get("products") if isinstance(data, dict) else data
+    if not isinstance(rows, list):
+        return {}
+    life: dict[str, tuple[str | None, str | None]] = {}
+    for row in rows:
+        if not isinstance(row, dict) or not row.get("id"):
+            continue
+        start = row.get("effective_from")
+        end = row.get("effective_to")
+        life[str(row["id"])] = (
+            start if isinstance(start, str) else None,
+            end if isinstance(end, str) else None,
+        )
+    return life
 
 
 def build_order_cells_from_graph(
@@ -56,12 +121,14 @@ def build_order_cells_from_graph(
     *,
     provider: str,
     adapter: str,
+    product_life: dict[str, tuple[str | None, str | None]] | None = None,
 ) -> list[OrderCell]:
     """Build order cells from parsed graph.json for one wire adapter."""
     edges = graph.get("edges") or {}
     products_raw = edges.get("products")
     links: dict[str, Any] = products_raw if isinstance(products_raw, dict) else {}
     wire = (edges.get("wire") or {}).get(adapter) or {}
+    life = product_life or {}
     cells: list[OrderCell] = []
 
     for product_id, zones in wire.items():
@@ -70,22 +137,34 @@ def build_order_cells_from_graph(
         raw_link = links.get(product_id)
         product_link = raw_link if isinstance(raw_link, dict) else {}
         allowed_zones = set(product_link.get("zones", []))
+        product_from, product_to = life.get(product_id, (None, None))
         for zone_id, zone_wire in zones.items():
             if zone_id not in allowed_zones or not isinstance(zone_wire, dict):
                 continue
             if zone_wire.get("base") is None:
                 continue
+            wire_from, wire_to = _wire_span(zone_wire.get("base"))
             for service_ids in wire_service_variants(zone_wire):
+                start = _later(product_from, wire_from)
+                end = _earlier(product_to, wire_to)
+                if service_ids:
+                    services = zone_wire.get("services")
+                    raw_service = (
+                        services.get(service_ids[0]) if isinstance(services, dict) else None
+                    )
+                    service_from, service_to = _wire_span(raw_service)
+                    start = _later(start, service_from)
+                    end = _earlier(end, service_to)
                 cells.append(
                     OrderCell(
-                        case_id=case_id_for(
-                            provider, adapter, product_id, zone_id, service_ids
-                        ),
+                        case_id=case_id_for(provider, adapter, product_id, zone_id, service_ids),
                         provider=provider,
                         adapter=adapter,
                         product_id=product_id,
                         zone_id=zone_id,
                         service_ids=service_ids,
+                        effective_from=start,
+                        effective_to=end,
                     )
                 )
 
@@ -100,7 +179,12 @@ def build_order_cells_for_adapter(
     adapter: str,
 ) -> list[OrderCell]:
     data = json.loads(graph_path.read_text(encoding="utf-8"))
-    return build_order_cells_from_graph(data, provider=provider, adapter=adapter)
+    return build_order_cells_from_graph(
+        data,
+        provider=provider,
+        adapter=adapter,
+        product_life=load_product_life(graph_path.parent / "products.json"),
+    )
 
 
 def build_all_order_cells(porto_data_path: Path) -> list[OrderCell]:
@@ -132,10 +216,25 @@ def load_weight_tiers(path: Path) -> list[dict[str, Any]]:
     data = json.loads(path.read_text(encoding="utf-8"))
     if isinstance(data, list):
         return data
-    if isinstance(data, dict):
-        tiers = data.get("weight_tiers") or data.get("tiers") or []
-        return tiers if isinstance(tiers, list) else []
-    return []
+    if not isinstance(data, dict):
+        return []
+    raw = data.get("weights") or data.get("weight_tiers") or data.get("tiers") or []
+    if isinstance(raw, dict):
+        rows: list[dict[str, Any]] = []
+        for tier_id, bound in raw.items():
+            if not isinstance(bound, dict):
+                continue
+            maximum = bound.get("max_weight", bound.get("max", 0))
+            rows.append(
+                {
+                    "id": str(tier_id),
+                    "min": bound.get("min"),
+                    "max": bound.get("max"),
+                    "max_weight": maximum,
+                }
+            )
+        return rows
+    return raw if isinstance(raw, list) else []
 
 
 def graph_product_links(graph_path: Path) -> dict[str, Any]:
@@ -146,12 +245,19 @@ def graph_product_links(graph_path: Path) -> dict[str, Any]:
 
 
 def min_weight_for_tier(tier_id: str, tiers: list[dict[str, Any]]) -> int:
-    sorted_tiers = sorted(tiers, key=lambda row: row.get("max_weight", 0))
+    for tier in tiers:
+        if tier.get("id") != tier_id:
+            continue
+        minimum = tier.get("min")
+        if isinstance(minimum, int):
+            return max(1, minimum)
+    sorted_tiers = sorted(tiers, key=lambda row: int(row.get("max_weight", row.get("max", 0)) or 0))
     prev_max = 0
     for tier in sorted_tiers:
+        maximum = int(tier.get("max_weight", tier.get("max", 0)) or 0)
         if tier.get("id") == tier_id:
             return max(1, prev_max + 1) if prev_max else 1
-        prev_max = int(tier.get("max_weight", 0))
+        prev_max = maximum
     return 1
 
 
@@ -184,9 +290,7 @@ def cells_to_json(
     for cell in cells:
         weight_tiers = weight_tiers_by_provider.get(cell.provider, [])
         graph_links = graph_links_by_provider.get(cell.provider, {})
-        example = example_row_for_cell(
-            cell, weight_tiers=weight_tiers, graph_links=graph_links
-        )
+        example = example_row_for_cell(cell, weight_tiers=weight_tiers, graph_links=graph_links)
         rows.append(
             {
                 "case_id": cell.case_id,
@@ -195,13 +299,22 @@ def cells_to_json(
                 "service_ids": list(cell.service_ids),
                 "country_code": example["country_code"],
                 "weight": example["weight"],
+                "effective_from": cell.effective_from,
+                "effective_to": cell.effective_to,
             }
         )
     return rows
 
 
+def adapter_feature_path(features_root: Path, provider: str, adapter: str) -> Path:
+    nested = features_root / "adapters" / provider / adapter / "marks.feature"
+    if nested.is_file():
+        return nested
+    return features_root / "adapters" / provider / f"{adapter}.feature"
+
+
 def adapter_feature_ref(provider: str, adapter: str) -> str:
-    return f"adapters/{provider}/{adapter}.feature:Outline:stamp_order"
+    return f"adapters/{provider}/{adapter}/marks.feature:Outline:mark_order"
 
 
 def cells_to_yaml_rows(
@@ -224,6 +337,8 @@ def cells_to_yaml_rows(
                 "layout_profiles": ["ADDRESS_ZONE", "FRANKING_ZONE"],
                 "status": "required",
                 "refs": [adapter_feature_ref(cell.provider, cell.adapter)],
+                "effective_from": cell.effective_from,
+                "effective_to": cell.effective_to,
                 "evidence": preserved.get("evidence"),
                 "last_verified": preserved.get("last_verified"),
             }
@@ -254,7 +369,9 @@ def render_orders_yaml(yaml_rows: list[dict]) -> str:
         "# GENERATED by Porto SDK Lab scripts/matrix-orders-sync.py — do not hand-edit case_ids.\n"
         "# Re-run from Lab root after porto-data wire changes.\n"
     )
-    return header + yaml.dump(payload, sort_keys=False, allow_unicode=True, default_flow_style=False)
+    return header + yaml.dump(
+        payload, sort_keys=False, allow_unicode=True, default_flow_style=False
+    )
 
 
 def render_cases_json(
@@ -285,12 +402,10 @@ def render_gherkin_examples(
     header = "      | product_id | zone_id | country_code | weight | service_ids |\n"
     rows: list[str] = []
     for cell in cells:
-        row = example_row_for_cell(
-            cell, weight_tiers=weight_tiers, graph_links=graph_links
-        )
-        service_ids = row["service_ids"] or ""
+        row = example_row_for_cell(cell, weight_tiers=weight_tiers, graph_links=graph_links)
+        service_ids = row["service_ids"] or "none"
         rows.append(
-            f'      | {row["product_id"]} | {row["zone_id"]} | {row["country_code"]} | {row["weight"]} | {service_ids} |'
+            f"      | {row['product_id']} | {row['zone_id']} | {row['country_code']} | {row['weight']} | {service_ids} |"
         )
     return header + "\n".join(rows) + "\n"
 
@@ -306,8 +421,18 @@ def update_adapter_feature_examples(
         return False
     text = feature_path.read_text(encoding="utf-8")
     marker_start = "    Examples:\n"
-    outline_marker = "  Scenario Outline: stamp_order\n"
-    if outline_marker not in text or marker_start not in text:
+    outline_marker = next(
+        (
+            marker
+            for marker in (
+                "  Scenario Outline: mark_order\n",
+                "  Scenario Outline: stamp_order\n",
+            )
+            if marker in text
+        ),
+        "",
+    )
+    if not outline_marker or marker_start not in text:
         return False
 
     outline_start = text.index(outline_marker)
@@ -411,7 +536,7 @@ def sync_orders(
         by_adapter.setdefault((cell.provider, cell.adapter), []).append(cell)
 
     for (provider, adapter), adapter_cells in by_adapter.items():
-        feature_path = features_root / "adapters" / provider / f"{adapter}.feature"
+        feature_path = adapter_feature_path(features_root, provider, adapter)
         weight_tiers = weight_tiers_by_provider.get(provider, [])
         graph_links = graph_links_by_provider.get(provider, {})
         if update_adapter_feature_examples(

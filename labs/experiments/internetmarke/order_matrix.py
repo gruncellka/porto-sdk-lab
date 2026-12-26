@@ -16,6 +16,7 @@ from dataclasses import dataclass
 from datetime import UTC, datetime
 from pathlib import Path
 from typing import Any
+from zoneinfo import ZoneInfo
 
 _REPO_ROOT = Path(__file__).resolve().parents[3]
 if str(_REPO_ROOT) not in sys.path:
@@ -28,7 +29,11 @@ from labs.lib.python.matrix.constants import (  # noqa: E402
     PROVIDER_DEUTSCHEPOST,
 )
 from labs.lib.python.matrix.constants import ZONE_COUNTRY  # noqa: E402
-from labs.lib.python.matrix.orders_sync import wire_service_variants  # noqa: E402
+from labs.lib.python.matrix.orders_sync import (  # noqa: E402
+    live_on,
+    load_product_life,
+    wire_service_variants,
+)
 from labs.lib.python.porto_client import create_porto_client  # noqa: E402
 
 load_lab_env()
@@ -123,18 +128,13 @@ class MatrixCase:
     weight: int
     weight_tier_id: str
     service_ids: tuple[str, ...] = ()
+    effective_from: str | None = None
+    effective_to: str | None = None
 
 
 def load_canary_case_ids() -> list[str]:
-    """Load curated daily smoke case_ids from porto-features canary.yaml."""
-    path = (
-        _REPO_ROOT
-        / "resources"
-        / "porto-features"
-        / "porto_features"
-        / "matrix"
-        / "canary.yaml"
-    )
+    """Load curated daily smoke case_ids from Lab matrix/canary.yaml."""
+    path = _REPO_ROOT / "matrix" / "canary.yaml"
     if not path.is_file():
         return []
     try:
@@ -148,9 +148,19 @@ def load_canary_case_ids() -> list[str]:
     return [str(item) for item in ids] if isinstance(ids, list) else []
 
 
+def provider_today() -> str:
+    return datetime.now(ZoneInfo("Europe/Berlin")).date().isoformat()
+
+
 def filter_cases_for_profile(
     cases: list[MatrixCase], profile_name: str, max_cases: int | None
 ) -> list[MatrixCase]:
+    on = provider_today()
+    cases = [
+        case
+        for case in cases
+        if live_on(on, case.effective_from, case.effective_to)
+    ]
     profile = load_profile(profile_name)
     if profile_name == "canary":
         canary_ids = load_canary_case_ids()
@@ -227,11 +237,33 @@ def min_weight_for_tier(tier_id: str, loader) -> int:
     return 1
 
 
+def _generated_case_life() -> dict[str, tuple[str | None, str | None]]:
+    path = _REPO_ROOT / "matrix" / "cases.generated.json"
+    if not path.is_file():
+        return {}
+    doc = json.loads(path.read_text(encoding="utf-8"))
+    rows = doc.get("cases") if isinstance(doc, dict) else None
+    if not isinstance(rows, list):
+        return {}
+    life: dict[str, tuple[str | None, str | None]] = {}
+    for row in rows:
+        if not isinstance(row, dict) or not row.get("case_id"):
+            continue
+        start = row.get("effective_from")
+        end = row.get("effective_to")
+        life[str(row["case_id"])] = (
+            start if isinstance(start, str) else None,
+            end if isinstance(end, str) else None,
+        )
+    return life
+
+
 def build_cases(loader, profile_name: str, max_cases: int | None) -> list[MatrixCase]:
     graph = loader.resolution_graph
     wire = graph.wire_edges.get("internetmarke", {})
     links = graph.links or {}
     cases: list[MatrixCase] = []
+    generated_life = _generated_case_life()
 
     for product_id, zones in wire.items():
         product_link = links.get(product_id, {})
@@ -239,6 +271,16 @@ def build_cases(loader, profile_name: str, max_cases: int | None) -> list[Matrix
         weight_tiers = product_link.get("weight_tiers", [])
         weight_tier_id = weight_tiers[0] if weight_tiers else "W0020"
         weight = min_weight_for_tier(weight_tier_id, loader)
+        life = load_product_life(
+            _REPO_ROOT
+            / "resources"
+            / "porto-data"
+            / "porto_data"
+            / "providers"
+            / PROVIDER_DEUTSCHEPOST
+            / "products.json"
+        )
+        product_from, product_to = life.get(product_id, (None, None))
 
         for zone_id, zone_wire in zones.items():
             if zone_id not in allowed_zones or not isinstance(zone_wire, dict):
@@ -247,21 +289,25 @@ def build_cases(loader, profile_name: str, max_cases: int | None) -> list[Matrix
                 continue
             country = lab_country_for_zone(zone_id)
             for service_ids in wire_service_variants(zone_wire):
+                case_id = case_id_for(
+                    PROVIDER_DEUTSCHEPOST,
+                    ADAPTER_INTERNETMARKE,
+                    product_id,
+                    zone_id,
+                    service_ids,
+                )
+                cell_from, cell_to = generated_life.get(case_id, (product_from, product_to))
                 cases.append(
                     MatrixCase(
-                        case_id=case_id_for(
-                            PROVIDER_DEUTSCHEPOST,
-                            ADAPTER_INTERNETMARKE,
-                            product_id,
-                            zone_id,
-                            service_ids,
-                        ),
+                        case_id=case_id,
                         product_id=product_id,
                         zone_id=zone_id,
                         country_code=country,
                         weight=weight,
                         weight_tier_id=weight_tier_id,
                         service_ids=service_ids,
+                        effective_from=cell_from,
+                        effective_to=cell_to,
                     )
                 )
 
