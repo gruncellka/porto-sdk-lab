@@ -48,7 +48,7 @@ Unit layer (public API, mirrors core BDD):
 - TypeScript: `tests/resolution/public_contract.test.ts`, `quote.test.ts`, `restrictions_surface.test.ts`, `dated_catalog.test.ts`
 ---
 
-Generated at `2026-12-25T20:08:34Z` by `scripts/parity-report.py`.
+Generated at `2026-12-26T16:39:51Z` by `scripts/parity-report.py`.
 
 Compares porto-features `@sdk` scenario steps against Python pytest-bdd
 and TypeScript Cucumber step definitions in both SDK repos.
@@ -112,6 +112,7 @@ above is the semantic contract for the freeze.
 
 ### `core/clock.feature`
 
+- `And I should get Porto error code "PORTO_PRODUCT_AMBIGUOUS"` — Py: **yes**, TS: **yes**
 - `And I want to send a letter to country "CH"` — Py: **yes**, TS: **yes**
 - `And I want to send a letter to country "DE"` — Py: **yes**, TS: **yes**
 - `And I want to send a letter to country "FR"` — Py: **yes**, TS: **yes**
@@ -130,7 +131,6 @@ above is the semantic contract for the freeze.
 - `And the letter weight is 20 grams` — Py: **yes**, TS: **yes**
 - `And the letter weight is 50 grams` — Py: **yes**, TS: **yes**
 - `And the letter weight is 501 grams` — Py: **yes**, TS: **yes**
-- `And the process zone is "<process_zone>"` — Py: **yes**, TS: **yes**
 - `And the reference instant is "2025-06-01T12:00:00Z"` — Py: **yes**, TS: **yes**
 - `And the reference instant is "2026-06-15T12:00:00Z"` — Py: **yes**, TS: **yes**
 - `And the reference instant is "2026-12-31T12:00:00Z"` — Py: **yes**, TS: **yes**
@@ -149,6 +149,7 @@ above is the semantic contract for the freeze.
 - `And the resolved amount is 380` — Py: **yes**, TS: **yes**
 - `And the service amount is 100` — Py: **yes**, TS: **yes**
 - `And the service amount is 120` — Py: **yes**, TS: **yes**
+- `And the system timezone is "<system_timezone>"` — Py: **yes**, TS: **yes**
 - `Given a service is available from "2026-01-01" until "2027-01-01"` — Py: **yes**, TS: **yes**
 - `Given a service is open from "2026-01-01"` — Py: **yes**, TS: **yes**
 - `Given provider is "deutschepost"` — Py: **yes**, TS: **yes**
@@ -272,12 +273,10 @@ above is the semantic contract for the freeze.
 - `And I have a Porto SDK client initialized` — Py: **yes**, TS: **yes**
 - `And I have access to porto-data` — Py: **yes**, TS: **yes**
 - `And I should get Porto error code "PORTO_SERVICE_AMBIGUOUS"` — Py: **yes**, TS: **yes**
-- `And I should get Porto error code "PORTO_SERVICE_UNSUPPORTED"` — Py: **yes**, TS: **yes**
 - `And a concrete product id is pinned from catalog options` — Py: **yes**, TS: **yes**
 - `And envelope id is "DL"` — Py: **yes**, TS: **yes**
 - `And service kind is "registered"` — Py: **yes**, TS: **yes**
 - `And service kind is "registered_return_receipt"` — Py: **yes**, TS: **yes**
-- `And service kind is "thickness"` — Py: **yes**, TS: **yes**
 - `And the letter weight is 20 grams` — Py: **yes**, TS: **yes**
 - `And the quoted amount should equal the resolved amount` — Py: **yes**, TS: **yes**
 - `And the resolved Porto components should sum to the resolved amount` — Py: **yes**, TS: **yes**

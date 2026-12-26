@@ -113,7 +113,7 @@ sdk_cells:
     zone: domestic
     status: required
     refs:
-      - sdk/core/clock.feature:Scenario Outline:Deutsche Post at one instant ignores the process zone
+      - sdk/core/clock.feature:Scenario Outline:Deutsche Post at one instant ignores the system timezone
 
   - cell_id: global.clock.happy.20.domestic
     provider: global
