@@ -237,11 +237,33 @@ def min_weight_for_tier(tier_id: str, loader) -> int:
     return 1
 
 
+def _generated_case_life() -> dict[str, tuple[str | None, str | None]]:
+    path = _REPO_ROOT / "matrix" / "cases.generated.json"
+    if not path.is_file():
+        return {}
+    doc = json.loads(path.read_text(encoding="utf-8"))
+    rows = doc.get("cases") if isinstance(doc, dict) else None
+    if not isinstance(rows, list):
+        return {}
+    life: dict[str, tuple[str | None, str | None]] = {}
+    for row in rows:
+        if not isinstance(row, dict) or not row.get("case_id"):
+            continue
+        start = row.get("effective_from")
+        end = row.get("effective_to")
+        life[str(row["case_id"])] = (
+            start if isinstance(start, str) else None,
+            end if isinstance(end, str) else None,
+        )
+    return life
+
+
 def build_cases(loader, profile_name: str, max_cases: int | None) -> list[MatrixCase]:
     graph = loader.resolution_graph
     wire = graph.wire_edges.get("internetmarke", {})
     links = graph.links or {}
     cases: list[MatrixCase] = []
+    generated_life = _generated_case_life()
 
     for product_id, zones in wire.items():
         product_link = links.get(product_id, {})
@@ -267,23 +289,25 @@ def build_cases(loader, profile_name: str, max_cases: int | None) -> list[Matrix
                 continue
             country = lab_country_for_zone(zone_id)
             for service_ids in wire_service_variants(zone_wire):
+                case_id = case_id_for(
+                    PROVIDER_DEUTSCHEPOST,
+                    ADAPTER_INTERNETMARKE,
+                    product_id,
+                    zone_id,
+                    service_ids,
+                )
+                cell_from, cell_to = generated_life.get(case_id, (product_from, product_to))
                 cases.append(
                     MatrixCase(
-                        case_id=case_id_for(
-                            PROVIDER_DEUTSCHEPOST,
-                            ADAPTER_INTERNETMARKE,
-                            product_id,
-                            zone_id,
-                            service_ids,
-                        ),
+                        case_id=case_id,
                         product_id=product_id,
                         zone_id=zone_id,
                         country_code=country,
                         weight=weight,
                         weight_tier_id=weight_tier_id,
                         service_ids=service_ids,
-                        effective_from=product_from,
-                        effective_to=product_to,
+                        effective_from=cell_from,
+                        effective_to=cell_to,
                     )
                 )
 

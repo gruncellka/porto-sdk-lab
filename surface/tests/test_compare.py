@@ -320,7 +320,8 @@ def test_envelope_identification_dimensions_and_porto_specs_are_not_drift():
                 "canonical": "EnvelopeIdentity",
                 "kind": "class",
                 "members": {
-                    "dimensions": {"kind": "attribute", "type": "Dimensions"},
+                    "width": {"kind": "attribute", "type": "int"},
+                    "height": {"kind": "attribute", "type": "int"},
                 },
             },
             "Porto": {
@@ -338,7 +339,8 @@ def test_envelope_identification_dimensions_and_porto_specs_are_not_drift():
                 "canonical": "EnvelopeIdentity",
                 "kind": "interface",
                 "members": {
-                    "dimensions": {"kind": "attribute", "type": "Dimensions"},
+                    "width": {"kind": "attribute", "type": "int"},
+                    "height": {"kind": "attribute", "type": "int"},
                 },
             },
             "Porto": {

@@ -34,7 +34,6 @@ allowlist_symbols:
   - PortoMarkRequest
   - PortoMark
   - Address
-  - Dimensions
   - ProductOption
   - ServiceOption
   - Advice

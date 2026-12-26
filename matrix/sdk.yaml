@@ -205,6 +205,16 @@ sdk_cells:
     refs:
       - sdk/core/clock.feature:Scenario:Grossbrief keeps its id and takes the successor amount
 
+  - cell_id: global.clock.disambiguation.100.zone_1_eu
+    provider: global
+    concern: clock
+    slice: disambiguation
+    product_id: 100
+    zone: zone_1_eu
+    status: required
+    refs:
+      - sdk/core/clock.feature:Scenario:Unpinned international 100 g is ambiguous on the successor day
+
   - cell_id: global.clock.happy.midibrief.zone_1_eu
     provider: global
     concern: clock
@@ -524,16 +534,6 @@ sdk_cells:
     status: required
     refs:
       - sdk/core/resolution.feature:Scenario:Ambiguous service kind fails closed
-
-  - cell_id: global.resolution.service_variant.20.domestic.unsupported_service_kind_fails_c
-    provider: global
-    concern: resolution
-    slice: service_variant
-    product_id: 20
-    zone: domestic
-    status: required
-    refs:
-      - sdk/core/resolution.feature:Scenario:Unsupported service kind fails closed
 
   - cell_id: global.restrictions.happy.20.domestic
     provider: global

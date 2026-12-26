@@ -13,10 +13,10 @@ Coordination checkout for two SDK submodules plus `resources/porto-data` and `re
 
 `make lab` (Lab root) overlays the **current git checkouts** into both **SDK** installs from the outside:
 
-- `resources/porto-data` (Lab: `b533125` / package **0.5.1**)
-- `resources/porto-features` (Lab: `44eb36b` / package **0.5.0**; statuses catalog is on this pin, not yet in the published package)
+- `resources/porto-data` (published floor **0.7.0**)
+- `resources/porto-features` (published floor **0.6.0**)
 
-Do not pin SDKs to published data `>=0.6.0`. Do not rebuild or edit porto-data / porto-features content for SDK alignment. Committed SDK manifests stay installable ranges (`>=0.5.1 <1.0.0` data, `>=0.5.0 <1.0.0` features). SDKs do not detect Lab topology. Consumer apps are outside this repo — they own their own overlay commands if any.
+Do not rebuild or edit porto-data / porto-features content for SDK alignment. Committed SDK manifests stay installable ranges (`>=0.7.0 <1.0.0` data, `>=0.6.0 <1.0.0` features). SDKs do not detect Lab topology. Consumer apps are outside this repo — they own their own overlay commands if any.
 
 ## Heavy provider API
 
@@ -26,7 +26,7 @@ Internetmarke stays fail-closed (`Unknown channel` without credentials). Do not 
 
 SDK local gate: `make check` then `make sdk` then `make adapters` (or `make validate`). Lab traces belong under `labs/**/artifacts/` and `surface/artifacts/` — no generic root dump.
 
-Public SDK façade (TS is SoT): ProviderClient `resolve` / `options` / `estimate` / `price` / `mark` / `track` / `capabilities` / `can` / `wallet`; envelopes `list` / `geometry` / `layout` / `identify` / `getMark`.
+Public SDK façade (TS is SoT): ProviderClient `resolve` / `options` / `products` / `price` / `mark` / `track` / `capabilities` / `can` / `wallet`; envelopes `list` / `geometry` / `layout` / `identify` / `getMark` / `match`.
 
 Do not revive `porto-sdk-contract` or a handbook renderer as a product. `surface/` is an internal drift/parity tool only: `contract/` expect (YAML), `extract/` observe, `artifacts/` generated JSON-first (`python.json` / `typescript.json` / `report.json`; optional `report.md` view).
 

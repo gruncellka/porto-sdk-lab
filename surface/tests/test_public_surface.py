@@ -105,10 +105,12 @@ def test_public_json_hides_machinery():
         assert "differentiator" not in symbols["ProductOption"]["members"]
 
 
-def test_envelope_identity_dimensions_is_dimensions():
+def test_envelope_identity_face_is_width_height():
     for name in ("python.json", "typescript.json"):
         ident = _load(name)["symbols"]["EnvelopeIdentity"]["members"]
-        assert ident["dimensions"]["type"] == "Dimensions"
+        assert "width" in ident
+        assert "height" in ident
+        assert "dimensions" not in ident
         assert "format" in ident
         assert "resolution_weight" in ident or "resolutionWeight" in ident
         assert "candidate_product_ids" not in ident

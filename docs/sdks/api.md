@@ -55,7 +55,7 @@ Apps call **`PortoClient` catalogs** and **`client.provider(id)` → `ProviderCl
 | Verb | Role |
 |------|------|
 | `options` | Product candidates for country + weight (+ optional envelope) |
-| `products` | Live catalog rows for the provider date; optional country adds `format` |
+| `products` | Live catalog rows for the provider date; optional country filters that zone |
 | `resolve` | Intent → frozen `Porto` |
 | `price` | Same selection → catalog `Pricing` (optional; not execution identity) |
 | `mark` | `PortoMarkRequest` → `PortoMark` (one or many) |
@@ -106,7 +106,7 @@ Envelope face
 
 | Method | Role |
 |--------|------|
-| `identify(input)` | Dimensions/format → envelope identity + candidate product ids |
+| `identify(input)` | format or face `width`/`height` → envelope identity |
 | `list()` | Global faces from `envelopes.json` only |
 | `geometry(envelope_id, jurisdiction?)` | Face mm + optional window rectangle |
 | `layout(envelope_id, jurisdiction?, product_id?, …)` | Face + optional `window` + optional `mark` |

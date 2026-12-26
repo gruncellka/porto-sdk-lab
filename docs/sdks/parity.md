@@ -44,8 +44,8 @@ Coverage:
 
 Unit layer (public API, mirrors core BDD):
 
-- Python: `tests/resolution/test_public_contract.py`, `test_quote.py`, `test_restrictions_surface.py`, `test_format_catalog.py`
-- TypeScript: `tests/resolution/public_contract.test.ts`, `quote.test.ts`, `restrictions_surface.test.ts`, `format_catalog.test.ts`
+- Python: `tests/resolution/test_public_contract.py`, `test_quote.py`, `test_restrictions_surface.py`, `test_dated_catalog.py`
+- TypeScript: `tests/resolution/public_contract.test.ts`, `quote.test.ts`, `restrictions_surface.test.ts`, `dated_catalog.test.ts`
 ---
 
 Generated at `2026-12-25T20:08:34Z` by `scripts/parity-report.py`.
