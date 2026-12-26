@@ -13,10 +13,10 @@ Coordination checkout for two SDK submodules plus `resources/porto-data` and `re
 
 `make lab` (Lab root) overlays the **current git checkouts** into both **SDK** installs from the outside:
 
-- `resources/porto-data` (published floor **0.7.0**)
-- `resources/porto-features` (published floor **0.6.0**)
+- `resources/porto-data` (published floor **0.8.0**)
+- `resources/porto-features` (published floor **0.7.0**)
 
-Do not rebuild or edit porto-data / porto-features content for SDK alignment. Committed SDK manifests stay installable ranges (`>=0.7.0 <1.0.0` data, `>=0.6.0 <1.0.0` features). SDKs do not detect Lab topology. Consumer apps are outside this repo — they own their own overlay commands if any.
+Do not rebuild or edit porto-data / porto-features content for SDK alignment. Committed SDK manifests stay installable ranges (`>=0.8.0 <1.0.0` data, `>=0.7.0 <1.0.0` features). SDKs do not detect Lab topology. Consumer apps are outside this repo — they own their own overlay commands if any.
 
 ## Heavy provider API
 
