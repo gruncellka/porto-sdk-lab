@@ -48,7 +48,7 @@ Unit layer (public API, mirrors core BDD):
 - TypeScript: `tests/resolution/public_contract.test.ts`, `quote.test.ts`, `restrictions_surface.test.ts`, `dated_catalog.test.ts`
 ---
 
-Generated at `2026-12-26T16:39:51Z` by `scripts/parity-report.py`.
+Generated at `2026-12-26T16:54:12Z` by `scripts/parity-report.py`.
 
 Compares porto-features `@sdk` scenario steps against Python pytest-bdd
 and TypeScript Cucumber step definitions in both SDK repos.
@@ -71,8 +71,8 @@ above is the semantic contract for the freeze.
 
 - `And I have access to porto-data` — Py: **yes**, TS: **yes**
 - `And catalog products should not include "midibrief"` — Py: **yes**, TS: **yes**
-- `And the reference instant is "2026-12-31T12:00:00Z"` — Py: **yes**, TS: **yes**
-- `And the reference instant is "2027-01-01T12:00:00Z"` — Py: **yes**, TS: **yes**
+- `And the as-of instant is "2026-12-31T12:00:00Z"` — Py: **yes**, TS: **yes**
+- `And the as-of instant is "2027-01-01T12:00:00Z"` — Py: **yes**, TS: **yes**
 - `Given I have a Porto SDK client initialized` — Py: **yes**, TS: **yes**
 - `Given provider is "deutschepost"` — Py: **yes**, TS: **yes**
 - `Then catalog products should include "grossbrief"` — Py: **yes**, TS: **yes**
@@ -126,17 +126,17 @@ above is the semantic contract for the freeze.
 - `And product id is "lettre_verte"` — Py: **yes**, TS: **yes**
 - `And product id is "maxibrief_ausland"` — Py: **yes**, TS: **yes**
 - `And product id is "midibrief"` — Py: **yes**, TS: **yes**
+- `And the as-of instant is "2025-06-01T12:00:00Z"` — Py: **yes**, TS: **yes**
+- `And the as-of instant is "2026-06-15T12:00:00Z"` — Py: **yes**, TS: **yes**
+- `And the as-of instant is "2026-12-31T12:00:00Z"` — Py: **yes**, TS: **yes**
+- `And the as-of instant is "2026-12-31T22:30:00Z"` — Py: **yes**, TS: **yes**
+- `And the as-of instant is "2027-01-01T12:00:00Z"` — Py: **yes**, TS: **yes**
+- `And the as-of instant is "2027-02-01T12:00:00Z"` — Py: **yes**, TS: **yes**
 - `And the letter weight is 100 grams` — Py: **yes**, TS: **yes**
 - `And the letter weight is 1700 grams` — Py: **yes**, TS: **yes**
 - `And the letter weight is 20 grams` — Py: **yes**, TS: **yes**
 - `And the letter weight is 50 grams` — Py: **yes**, TS: **yes**
 - `And the letter weight is 501 grams` — Py: **yes**, TS: **yes**
-- `And the reference instant is "2025-06-01T12:00:00Z"` — Py: **yes**, TS: **yes**
-- `And the reference instant is "2026-06-15T12:00:00Z"` — Py: **yes**, TS: **yes**
-- `And the reference instant is "2026-12-31T12:00:00Z"` — Py: **yes**, TS: **yes**
-- `And the reference instant is "2026-12-31T22:30:00Z"` — Py: **yes**, TS: **yes**
-- `And the reference instant is "2027-01-01T12:00:00Z"` — Py: **yes**, TS: **yes**
-- `And the reference instant is "2027-02-01T12:00:00Z"` — Py: **yes**, TS: **yes**
 - `And the resolved amount is 120` — Py: **yes**, TS: **yes**
 - `And the resolved amount is 140` — Py: **yes**, TS: **yes**
 - `And the resolved amount is 152` — Py: **yes**, TS: **yes**
@@ -156,8 +156,8 @@ above is the semantic contract for the freeze.
 - `Given provider is "laposte"` — Py: **yes**, TS: **yes**
 - `Given provider is "swisspost"` — Py: **yes**, TS: **yes**
 - `Given provider is "ukrposhta"` — Py: **yes**, TS: **yes**
-- `Given the reference instant is "2026-12-31T23:30:00Z"` — Py: **yes**, TS: **yes**
-- `Given the reference instant is "2027-01-01T12:00:00Z"` — Py: **yes**, TS: **yes**
+- `Given the as-of instant is "2026-12-31T23:30:00Z"` — Py: **yes**, TS: **yes**
+- `Given the as-of instant is "2027-01-01T12:00:00Z"` — Py: **yes**, TS: **yes**
 - `Then I should get product with id "a_post_midibrief"` — Py: **yes**, TS: **yes**
 - `Then I should get product with id "a_post_standardbrief"` — Py: **yes**, TS: **yes**
 - `Then I should get product with id "grossbrief"` — Py: **yes**, TS: **yes**
@@ -408,6 +408,7 @@ above is the semantic contract for the freeze.
 
 - `And I have a Porto SDK client initialized` — Py: **yes**, TS: **yes**
 - `And I have access to porto-data` — Py: **yes**, TS: **yes**
+- `And the as-of instant is "2026-12-31T12:00:00Z"` — Py: **yes**, TS: **yes**
 - `And the currency should be "EUR"` — Py: **yes**, TS: **yes**
 - `And the letter weight is 100 grams` — Py: **yes**, TS: **yes**
 - `And the letter weight is 20 grams` — Py: **yes**, TS: **yes**
@@ -420,7 +421,6 @@ above is the semantic contract for the freeze.
 - `And the quoted product id should be "kompaktbrief"` — Py: **yes**, TS: **yes**
 - `And the quoted product id should be "maxibrief"` — Py: **yes**, TS: **yes**
 - `And the quoted product id should be "standardbrief"` — Py: **yes**, TS: **yes**
-- `And the reference instant is "2026-12-31T12:00:00Z"` — Py: **yes**, TS: **yes**
 - `And the resolved zone id should be "<expected_zone>"` — Py: **yes**, TS: **yes**
 - `And the resolved zone id should be "domestic"` — Py: **yes**, TS: **yes**
 - `And the resolved zone id should be "world"` — Py: **yes**, TS: **yes**
@@ -451,8 +451,8 @@ above is the semantic contract for the freeze.
 - `And the letter weight is 1700 grams` — Py: **yes**, TS: **yes**
 - `And the letter weight is 501 grams` — Py: **yes**, TS: **yes**
 - `Given provider is "deutschepost"` — Py: **yes**, TS: **yes**
-- `Given the reference instant is "2026-12-31T12:00:00Z"` — Py: **yes**, TS: **yes**
-- `Given the reference instant is "2027-01-01T12:00:00Z"` — Py: **yes**, TS: **yes**
+- `Given the as-of instant is "2026-12-31T12:00:00Z"` — Py: **yes**, TS: **yes**
+- `Given the as-of instant is "2027-01-01T12:00:00Z"` — Py: **yes**, TS: **yes**
 - `Then product options should include "maxibrief"` — Py: **yes**, TS: **yes**
 - `Then product options should include "maxibrief_ausland"` — Py: **yes**, TS: **yes**
 - `Then the resolution is rejected` — Py: **yes**, TS: **yes**
@@ -493,7 +493,7 @@ above is the semantic contract for the freeze.
 - `Given I want to send a letter to country "US"` — Py: **yes**, TS: **yes**
 - `Given I want to send a letter to country "XX"` — Py: **yes**, TS: **yes**
 - `Given provider is "deutschepost"` — Py: **yes**, TS: **yes**
-- `Given the reference instant is "2026-12-31T12:00:00Z"` — Py: **yes**, TS: **yes**
+- `Given the as-of instant is "2026-12-31T12:00:00Z"` — Py: **yes**, TS: **yes**
 - `Then I should get product with id "grossbrief"` — Py: **yes**, TS: **yes**
 - `Then I should get product with id "kompaktbrief"` — Py: **yes**, TS: **yes**
 - `Then I should get product with id "maxibrief"` — Py: **yes**, TS: **yes**
@@ -636,7 +636,7 @@ above is the semantic contract for the freeze.
 - `And the zones array should contain zone with id "zone_1_eu"` — Py: **yes**, TS: **yes**
 - `Given product id is "a_post_standardbrief"` — Py: **yes**, TS: **yes**
 - `Given provider is "swisspost"` — Py: **yes**, TS: **yes**
-- `Given the reference instant is "2026-12-31T12:00:00Z"` — Py: **yes**, TS: **yes**
+- `Given the as-of instant is "2026-12-31T12:00:00Z"` — Py: **yes**, TS: **yes**
 - `Then the result should be stored for comparison` — Py: **yes**, TS: **yes**
 - `Then the result should have array "products"` — Py: **yes**, TS: **yes**
 - `Then the result should have array "services"` — Py: **yes**, TS: **yes**

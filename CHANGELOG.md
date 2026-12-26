@@ -8,6 +8,7 @@
 - Lab pins the checkouts that drop pack thickness and public `Dimensions`.
 - Order matrix reads porto-data weight maps, writes Midibrief wire cells, and skips cells outside product life.
 - Parity report records the pinned Deutsche Post tariff steps.
+- SDK unit tests read the installed catalog instead of copying catalog JSON.
 
 ## 0.2.0 - 2026-11-04
 
